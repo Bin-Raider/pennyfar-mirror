@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="Pennyfar – What shall we do today?">
 <meta name="twitter:description" content="Let’s do a Pennyfar thing. Days out from anywhere in the UK that fit your budget: travel and entry tickets added up, ideas for today's weather. Free to use.">
 <meta name="twitter:image" content="https://pennyfar.co.uk/hero.jpg">
-<link rel="icon" type="image/png" sizes="32x32" href="app/icons/favicon-32.png"><link rel="apple-touch-icon" href="https://pennyfar.co.uk/app/icons/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="16x16" href="app/icons/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="app/icons/favicon-32.png"><link rel="apple-touch-icon" href="https://pennyfar.co.uk/app/icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/jakarta-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/jakarta-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
@@ -53,6 +53,7 @@ h1,h2,h3{font-family:var(--head);color:var(--navy);margin:0;letter-spacing:-.02e
 .top .wrap{display:flex;align-items:center;gap:var(--s2);min-height:68px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);min-height:44px}
 .brand svg{width:40px;height:30px;color:var(--copper);flex:none}
+.brand .pfm{width:40px;height:34px;flex:none;display:block} /* v0.33 penny-farthing mark */
 .wm{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:-.03em;line-height:1}
 .lk{display:inline-flex;flex-direction:column;line-height:1}
 .lk-tag{font-family:var(--head);font-weight:700;font-size:11.5px;letter-spacing:.01em;color:var(--copper-ink);margin-top:4px;white-space:nowrap}
@@ -101,6 +102,7 @@ h1 .accent{color:var(--copper-ink)}
 .demo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 var(--s2)}
 .demo-app{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:800;font-size:15px}
 .demo-app svg{width:26px;height:20px;color:var(--copper)}
+.demo-app .pfm{width:26px;height:22px;display:block}
 .pill-tag{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#FCF1D6;color:#6B4E00;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .demo-q{font-family:var(--head);font-weight:700;font-size:15px;color:var(--muted);margin:0 0 10px}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px;background:#F3F1EB;border-radius:999px}
@@ -264,7 +266,7 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Pennyfar home"><svg aria-hidden="true" focusable="false"><use href="#pf"/></svg><span class="lk"><span class="wm">Pennyfar</span><span class="lk-tag">Let’s do a thing.</span></span></a>
+    <a class="brand" href="index.html" aria-label="Pennyfar home"><img class="pfm" src="pf-mark.svg" alt="" width="40" height="34" decoding="async"><span class="lk"><span class="wm">Pennyfar</span><span class="lk-tag">Let’s do a thing.</span></span></a>
     <nav aria-label="Main"><a href="days-out/index.html">Days out</a><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a><a href="index.html#beta">Beta</a><a href="our-story/index.html">Our story</a></nav>
     <a class="btn btn-primary btn-sm" href="https://pennyfar.co.uk/app/?today=1">Ideas for today</a>
   </div>
@@ -295,7 +297,7 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
     <div class="device">
       <div class="demo" id="demo">
         <div class="demo-bar">
-          <span class="demo-app"><svg aria-hidden="true" focusable="false"><use href="#pf"/></svg>Pennyfar</span>
+          <span class="demo-app"><img class="pfm" src="pf-mark.svg" alt="" width="26" height="22" decoding="async">Pennyfar</span>
           <span class="pill-tag">Example, not live fares</span>
         </div>
         <p class="demo-q" id="demoQ">What's in the kitty?</p>
@@ -333,7 +335,7 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
     <h2 id="howH">Five quick questions, then ideas for your day.</h2>
   </div>
   <ol class="steps">
-    <li class="card reveal"><span class="step-n" aria-hidden="true">1</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><h3>Where from, when, and who's coming?</h3><p>Use your location or a postcode, pick today or another day, say who's coming (with children's ages if they're joining you) and add a Railcard if you have one.</p></li>
+    <li class="card reveal"><span class="step-n" aria-hidden="true">1</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><h3>Where from, when, and who's coming?</h3><p>Use your location or a postcode, pick today or another day, say who's coming (with ages for anyone under 16) and add a Railcard if you have one.</p></li>
     <li class="card reveal"><span class="step-n" aria-hidden="true">2</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-wallet"/></svg></span><h3>What's in the kitty, and how are you travelling?</h3><p>Pick one budget for the whole group, then return or one-way and the ways you'd travel. Going today? We'll make sure you're home by the time you choose.</p></li>
     <li class="card reveal"><span class="step-n" aria-hidden="true">3</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-map"/></svg></span><h3>Go!</h3><p>Every place in budget with travel and entry tickets added up, what suits today's weather, and what's left over for ice cream.</p></li>
   </ol>
@@ -378,7 +380,7 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
   </div>
   <div class="faq reveal">
     <details><summary>Are the prices live?</summary><p>Partly. Train fares are real walk-up fares where we hold them for your station (a growing list, starting with Newbury); elsewhere they're estimates calibrated on real fares, marked "Est.", like the other travel prices. Entry tickets for attractions like Legoland, Chester Zoo, the Eden Project, Beamish and Folly Farm use each attraction's own "from" prices, dated in the app, and prices vary by date. Always check the final price before you book.</p></details>
-    <details><summary>Does it include entry tickets?</summary><p>Yes, for ticketed attractions: there's no point travelling all the way to Legoland without tickets. Each result shows "Travel + Entry = total for your group", using the cheapest mix of tickets for whoever's coming (family tickets too, when children are with you). English Heritage and National Trust members get into Stonehenge free; we don't assume membership, so take that off if it's you. Towns, cities and the seaside are free to visit.</p></details>
+    <details><summary>Does it include entry tickets?</summary><p>Yes, for ticketed attractions: there's no point travelling all the way to Legoland without tickets. Each result shows "Travel + Entry = total for your group", using the cheapest mix of tickets for whoever's coming (group tickets too, when under-16s are with you). English Heritage and National Trust members get into Stonehenge free; we don't assume membership, so take that off if it's you. Towns, cities and the seaside are free to visit.</p></details>
     <details><summary>How does the weather work?</summary><p>We check the forecast for every destination for today and tomorrow (<a href="https://www.metoffice.gov.uk/" rel="noopener">Powered by Met Office data</a>; if a Met Office forecast is unavailable, weather data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a>). When rain is likely at most of the places you can reach, places with plenty to do indoors, such as cities with museums, come first, and you can tap Show outdoor.</p></details>
     <details><summary>Can it send me ideas?</summary><p>If you'd like. In the app, tap "Turn on daily ideas" for one weather-aware idea at about 8am and a Friday-evening nudge for the weekend. It only asks for notification permission after you tap, works on Android and on iPhone when installed to the Home Screen, and you can stop it any time.</p></details>
     <details><summary>Where does it work?</summary><p>Anywhere in the UK. Use your location or type a postcode or town, and Pennyfar finds your nearest station and 126 days out across England, Scotland, Wales and Northern Ireland, from cities with free museums to seaside towns and big attractions. Northern Ireland trips stay in Northern Ireland unless you fly.</p></details>
@@ -420,7 +422,7 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
 
 <footer>
   <div class="wrap foot">
-    <div class="foot-brand"><a class="brand" href="index.html" aria-label="Pennyfar home"><svg aria-hidden="true" focusable="false"><use href="#pf"/></svg><span class="lk"><span class="wm">Pennyfar</span><span class="lk-tag">Let’s do a thing.</span></span></a><p class="tagline"><span>Make your pennies go far.</span></p></div>
+    <div class="foot-brand"><a class="brand" href="index.html" aria-label="Pennyfar home"><img class="pfm" src="pf-mark.svg" alt="" width="40" height="34" decoding="async"><span class="lk"><span class="wm">Pennyfar</span><span class="lk-tag">Let’s do a thing.</span></span></a><p class="tagline"><span>Make your pennies go far.</span></p></div>
     <div class="foot-main">
       <div class="foot-cols">
         <nav aria-labelledby="fExplore"><h2 class="foot-h" id="fExplore">Explore</h2><ul>
