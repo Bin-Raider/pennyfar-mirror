@@ -1,0 +1,65 @@
+{
+  "id": "/app/",
+  "name": "Pennyfar: Days Out Planner",
+  "short_name": "Pennyfar",
+  "description": "What shall we do today? Spontaneous days out from your budget, for two or the whole gang: travel and entry tickets added up, ideas that suit today's weather, and an optional daily idea.",
+  "start_url": "/app/?source=pwa",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1E2A44",
+  "background_color": "#FAFAF7",
+  "lang": "en-GB",
+  "dir": "ltr",
+  "categories": [
+    "travel",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "/app/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Get me home",
+      "short_name": "Get me home",
+      "description": "Live direct trains home from the station near you",
+      "url": "/app/?home=1&source=shortcut",
+      "icons": [
+        {
+          "src": "/app/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Today, leave now",
+      "short_name": "Today",
+      "url": "/app/?today=1&source=shortcut",
+      "icons": [
+        {
+          "src": "/app/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="1WHgPU70Lpg2vOrnlOq6MtkqXtA_5tgIZDVca-5sjOE">
+<title>Pennyfar – Cheap days out near you, on your budget</title>
+<meta name="description" content="Let’s do a Pennyfar thing. Days out from anywhere in the UK: add your postcode, who's coming and a budget to see where you can go today. Free to use.">
+<meta name="theme-color" content="#1E2A44">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pennyfar.co.uk/#org","name":"Pennyfar","url":"https://pennyfar.co.uk/","logo":{"@type":"ImageObject","url":"https://pennyfar.co.uk/app/icons/icon-512.png","width":512,"height":512},"email":"hello.pennyfar@gmail.com","areaServed":"GB"},{"@type":"WebSite","@id":"https://pennyfar.co.uk/#website","name":"Pennyfar","url":"https://pennyfar.co.uk/","inLanguage":"en-GB","publisher":{"@id":"https://pennyfar.co.uk/#org"}},{"@type":"WebApplication","name":"Pennyfar","url":"https://pennyfar.co.uk/app/","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@id":"https://pennyfar.co.uk/#org"}}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pennyfar">
+<meta property="og:locale" content="en_GB">
+<link rel="canonical" href="index.html">
+<meta property="og:url" content="https://pennyfar.co.uk/">
+<meta property="og:title" content="Pennyfar – What shall we do today?">
+<meta property="og:description" content="Let’s do a Pennyfar thing. Leave now, home when you like: days out from anywhere in the UK that fit your budget, with travel and entry tickets added up and ideas for today's weather. Free to use.">
+<meta property="og:image" content="https://pennyfar.co.uk/hero.jpg">
+<meta property="og:image:width" content="1000"><meta property="og:image:height" content="558">
+<meta property="og:image:alt" content="Poster illustration of a penny-farthing rider heading down a lane towards a seaside town">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pennyfar – What shall we do today?">
+<meta name="twitter:description" content="Let’s do a Pennyfar thing. Days out from anywhere in the UK that fit your budget: travel and entry tickets added up, ideas for today's weather. Free to use.">
+<meta name="twitter:image" content="https://pennyfar.co.uk/hero.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="app/icons/favicon-32.png"><link rel="apple-touch-icon" href="https://pennyfar.co.uk/app/icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/jakarta-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/jakarta-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<style>
+:root{
+  --navy:#1E2A44;--copper:#C8743A;--copper-ink:#A65A28;--copper-deep:#8F4C20;--green:#2B6B4E;--sun:#F2C14E;
+  --bg:#FAFAF7;--card:#FFFFFF;--border:#E7E3DA;--muted:#4A5468;
+  --r:16px;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;--s10:80px;--s12:96px;
+  --shadow:0 1px 2px rgba(30,42,68,.06),0 8px 24px rgba(30,42,68,.07);
+  --shadow-lg:0 2px 4px rgba(30,42,68,.06),0 24px 48px rgba(30,42,68,.12);
+  --head:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.6;color:var(--navy);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--copper-ink);text-underline-offset:3px}
+a:hover{color:var(--copper-deep)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:8px}
+.on-navy :focus-visible{outline-color:var(--sun)}
+.skip{position:absolute;left:var(--s2);top:-64px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:999px;z-index:60;font-weight:600;text-decoration:none}
+.skip:focus{top:var(--s2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s3)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--head);color:var(--navy);margin:0;letter-spacing:-.02em}
+.eyebrow{font-family:var(--head);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--copper-ink);margin:0 0 var(--s1)}
+
+/* header */
+.top{position:relative;top:0;z-index:30;background:rgba(250,250,247,.86);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--border)}
+.top .wrap{display:flex;align-items:center;gap:var(--s2);min-height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);min-height:44px}
+.brand svg{width:40px;height:30px;color:var(--copper);flex:none}
+.wm{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:-.03em;line-height:1}
+.lk{display:inline-flex;flex-direction:column;line-height:1}
+.lk-tag{font-family:var(--head);font-weight:700;font-size:11.5px;letter-spacing:.01em;color:var(--copper-ink);margin-top:4px;white-space:nowrap}
+.foot .lk-tag{font-size:13px}
+nav{margin-left:auto;display:none;align-items:center;gap:4px;font-family:var(--head);font-weight:700;font-size:15px}
+nav a{white-space:nowrap;color:var(--navy);text-decoration:none;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px}
+nav a:hover{background:rgba(30,42,68,.06);color:var(--navy)}
+.top .btn{margin-left:auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-family:var(--head);font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+.btn-primary{background:var(--copper-ink);color:#fff;box-shadow:0 1px 2px rgba(143,76,32,.25),0 6px 16px rgba(200,116,58,.28)}
+.btn-primary:hover{background:var(--copper-deep);color:#fff;transform:translateY(-1px);box-shadow:0 2px 4px rgba(143,76,32,.25),0 10px 24px rgba(200,116,58,.32)}
+.btn-primary:active{transform:none}
+.btn-ghost{background:var(--card);color:var(--navy);border-color:var(--border)}
+.btn-ghost:hover{color:var(--navy);border-color:#cfc9bb;background:#fff}
+.btn-sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:var(--s5) 0 var(--s8)}
+.hero{isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(55% 45% at 85% 25%,rgba(200,116,58,.15),transparent 70%),radial-gradient(40% 35% at 8% 8%,rgba(242,193,78,.16),transparent 70%);
+  -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.motif{position:absolute;z-index:-1;color:var(--copper);opacity:.09;width:520px;height:auto;right:-200px;top:120px;pointer-events:none}
+.hero-grid{display:grid;gap:var(--s5);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:14px;color:var(--navy);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px 14px 6px 8px;margin:0 0 var(--s3);box-shadow:0 1px 2px rgba(30,42,68,.05)}
+.badge .dot{width:20px;height:20px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.badge .dot svg{width:12px;height:12px;color:var(--navy)}
+h1{font-weight:800;font-size:clamp(40px,10.5vw,76px);line-height:1.02;letter-spacing:-.035em;margin:0 0 var(--s3);text-wrap:balance}
+h1 .accent{color:var(--copper-ink)}
+.tagline{font-family:var(--head);font-weight:800;font-size:clamp(20px,4.6vw,26px);line-height:1.2;letter-spacing:-.02em;color:var(--copper-ink);margin:0 0 var(--s2)}
+.foot .tagline{font-size:18px;margin:var(--s2) 0 0}
+.foot .tagline span{display:block;margin-top:2px;font-weight:600;font-size:15px;color:var(--muted);letter-spacing:0}
+.lede{text-wrap:pretty;font-size:19px;line-height:1.55;color:var(--muted);margin:0 0 var(--s4);max-width:34ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.reassure{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:var(--s3) 0 0;font-size:15px;color:var(--muted)}
+.reassure li{display:inline-flex;align-items:center;gap:6px}
+.reassure svg{width:16px;height:16px;color:var(--green);flex:none}
+
+/* demo card (product mockup) */
+.device{position:relative;justify-self:center;width:100%;max-width:420px}
+.device::after{content:"";position:absolute;inset:auto 10% -18px 10%;height:40px;background:rgba(30,42,68,.18);filter:blur(24px);border-radius:50%;z-index:-1}
+.demo{background:var(--card);border:1px solid var(--border);border-radius:28px;box-shadow:var(--shadow-lg);padding:var(--s3);overflow:hidden}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 var(--s2)}
+.demo-app{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:800;font-size:15px}
+.demo-app svg{width:26px;height:20px;color:var(--copper)}
+.pill-tag{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#FCF1D6;color:#6B4E00;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.demo-q{font-family:var(--head);font-weight:700;font-size:15px;color:var(--muted);margin:0 0 10px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px;background:#F3F1EB;border-radius:999px}
+.chip{min-height:44px;border-radius:999px;border:0;background:transparent;color:var(--navy);font-family:var(--head);font-weight:700;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .15s,box-shadow .15s,color .15s}
+.chip:hover{color:var(--navy);background:rgba(255,255,255,.6)}
+.chip[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 2px rgba(30,42,68,.1),0 4px 10px rgba(30,42,68,.08)}
+.res{margin:var(--s2) 0 0;border:1px solid var(--border);border-radius:var(--r);padding:var(--s2);display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:center;background:linear-gradient(180deg,#fff, #FDFBF7)}
+.res-ico{grid-row:span 3;width:44px;height:44px;border-radius:12px;background:rgba(200,116,58,.12);color:var(--copper-ink);display:grid;place-items:center;align-self:start}
+.res-ico svg{width:24px;height:24px}
+.res-meta{font-size:14px;color:var(--muted);margin:0;line-height:1.4}
+.res-place{font-family:var(--head);font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.2;margin:0}
+.res-detail{font-size:15px;color:var(--muted);margin:0;line-height:1.45;text-wrap:pretty}
+.route{position:relative;height:56px;margin:var(--s2) 4px 4px}
+.route svg{width:100%;height:56px;display:block}
+.demo-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:var(--s2);border-radius:999px;background:var(--navy);color:#fff;font-family:var(--head);font-weight:700;font-size:16px;text-decoration:none;transition:background-color .15s}
+.demo-link:hover{background:#2A3A5C;color:#fff}
+.fine{font-size:13.5px;line-height:1.5;color:var(--muted);margin:12px 2px 0}
+.news-card{max-width:640px;margin:0 auto}.news-card h2{margin:4px 0 10px}.news-card p{margin:0 0 14px}
+
+/* sections */
+section.block{padding:var(--s10) 0 0}
+.sec-head{max-width:640px;margin:0 0 var(--s5)}
+h2{font-weight:800;font-size:clamp(30px,6.5vw,44px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+.sub{margin:0;color:var(--muted);font-size:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);counter-reset:s}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow)}
+.steps li{padding:var(--s3);position:relative}
+.step-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(200,116,58,.12);color:var(--copper-ink);margin-bottom:var(--s2)}
+.step-ico svg{width:26px;height:26px}
+.step-n{position:absolute;top:var(--s3);right:var(--s3);font-family:var(--head);font-weight:800;font-size:14px;color:var(--muted);background:#F3F1EB;border-radius:999px;min-width:32px;height:32px;display:grid;place-items:center}
+.steps h3{font-weight:700;font-size:20px;line-height:1.3;margin:0 0 6px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+.modes-wrap{margin-top:var(--s4);padding:var(--s3);display:grid;gap:var(--s2)}
+.modes-label{font-family:var(--head);font-weight:700;font-size:15px;margin:0;color:var(--navy)}
+.modes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.modes li{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;background:var(--bg);border:1px solid var(--border);border-radius:999px;font-family:var(--head);font-weight:700;font-size:15px}
+.modes svg{width:20px;height:20px;color:var(--green);flex:none}
+
+.why{display:grid;gap:var(--s4);align-items:center;padding:var(--s4) var(--s3);overflow:hidden;position:relative}
+.why-art{color:var(--copper);display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,rgba(200,116,58,.12),transparent 65%);border-radius:var(--r);min-height:200px}
+.why-art svg{width:min(280px,80%);height:auto}
+.quote{font-family:var(--head);font-weight:800;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em;line-height:1.2;margin:0 0 var(--s2);color:var(--copper-ink)}
+.why p{margin:0;color:var(--muted)}
+
+.faq{display:grid;gap:12px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:var(--r);transition:box-shadow .2s}
+.faq details[open]{box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;list-style:none;padding:14px 60px 14px var(--s3);min-height:60px;display:flex;align-items:center;font-family:var(--head);font-weight:700;font-size:17px;position:relative;border-radius:var(--r)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:var(--s3);top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#F3F1EB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A65A28' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 var(--s3) var(--s3);color:var(--muted)}
+
+/* waitlist */
+.beta{margin-top:var(--s10);background:var(--navy);color:#fff;border-radius:24px;padding:var(--s5) var(--s3);position:relative;overflow:hidden;isolation:isolate}
+.beta::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 70% at 100% 0%,rgba(200,116,58,.35),transparent 70%),radial-gradient(40% 60% at 0% 100%,rgba(242,193,78,.12),transparent 70%)}
+.beta .eyebrow{color:var(--sun)}
+.beta h2{color:#fff}
+.beta .lead{margin:0;color:#D5DAE4;max-width:52ch}
+.form{display:grid;gap:var(--s2);margin-top:var(--s4);align-items:start}
+.field label{display:block;font-family:var(--head);font-weight:700;font-size:15px;margin-bottom:6px;color:#fff}
+.field .opt{font-family:var(--body);font-weight:400;color:#C7CEDB}
+.field input{width:100%;min-height:52px;padding:12px 18px;font:inherit;font-size:17px;border-radius:999px;border:1.5px solid transparent;background:#fff;color:var(--navy)}
+.field input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.field input[aria-invalid="true"]{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consent{font-size:14.5px;margin:0;color:#C7CEDB}.consent a{color:#fff;text-decoration:underline}
+.status{min-height:1.6em;margin:0;font-weight:600}
+.status.ok{color:var(--sun)}
+.status.err{color:#FFD9C2}
+.beta .btn-primary{justify-self:start;min-height:52px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.beta .btn[disabled]{opacity:.7;cursor:wait}
+
+footer{margin-top:var(--s10);padding:var(--s5) 0 var(--s6);border-top:1px solid var(--border);font-size:15px;color:var(--muted)}
+.foot{display:grid;gap:var(--s3)}
+footer p{margin:0 0 8px}
+footer strong{color:var(--navy)}
+/* v0.19.5 footer: labelled link groups, contact, one small print block */
+.foot-cols nav{display:block;margin:0;font:inherit}
+.foot>*{min-width:0}
+.foot-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 20px}
+.foot-h{font-family:var(--head);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin:0 0 4px}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot-cols ul{padding:0!important;margin:0!important;list-style:none}
+.foot-cols li{margin:0!important;padding:0!important}
+.foot li a{display:block;box-sizing:border-box;min-height:44px;padding:11px 0;font-family:var(--head);font-weight:700;font-size:15px;line-height:1.4;color:var(--navy);text-decoration:none;overflow-wrap:break-word}
+.foot-mail a{display:inline-block;padding:11px 0;font-family:var(--head);font-weight:700;font-size:15px;line-height:1.4;text-decoration:none}
+.foot li a:hover,.foot-mail a:hover{color:var(--copper-ink);text-decoration:underline}
+.foot-mail{margin:12px 0 0!important;padding-top:8px;border-top:1px solid var(--border)}
+.foot-mail a{color:var(--copper-ink)}
+.foot-small{font-size:13px;line-height:1.6;margin:8px 0 0!important}
+.foot-sep{padding-top:12px;border-top:1px solid var(--border)}
+
+/* sticky mobile CTA */
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;padding:8px 8px 8px 20px;background:var(--navy);border-radius:999px;box-shadow:0 12px 32px rgba(30,42,68,.3);display:flex;gap:12px;align-items:center;justify-content:space-between;transform:translateY(140%);transition:transform .25s ease;visibility:hidden}
+.sticky.show{transform:none;visibility:visible}
+.sticky span{color:#fff;font-family:var(--head);font-weight:700;font-size:15px;line-height:1.3}
+.sticky .btn{flex:none;box-shadow:none}
+body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phones, so the footer never sits under the sticky bar */
+
+/* scroll-in */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (min-width:600px){
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .form{grid-template-columns:3fr 2fr}
+  .form .consent,.form .status,.form .btn{grid-column:1/-1}
+}
+@media (min-width:760px){
+  nav{display:flex}
+  .top{position:sticky}
+  [id]{scroll-margin-top:84px}
+  .top .btn{margin-left:8px}
+  .wrap{padding:0 var(--s4)}
+  .hero{padding:var(--s8) 0 var(--s10)}
+  .why{grid-template-columns:minmax(220px,360px) 1fr;padding:var(--s5)}
+  .modes-wrap{grid-template-columns:auto 1fr;align-items:center;gap:var(--s3)}
+  .beta{padding:var(--s8) var(--s6)}
+  .foot{grid-template-columns:220px 1fr}
+  .sticky{display:none}
+  body,body.has-sticky{padding-bottom:0}
+}
+@media (min-width:980px){
+  .hero-grid{grid-template-columns:1.1fr .9fr;gap:var(--s8)}
+  .device{justify-self:end}
+  .motif{display:none}
+  .beta-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--s6);align-items:center}
+  .beta-grid .form{margin-top:0;grid-template-columns:1fr}
+}
+@media (max-width:759px){ nav{display:none} }
+@media (min-width:760px) and (max-width:979px){ nav{gap:0} nav a{padding:0 8px;font-size:14.5px} }
+@media (max-width:380px){ .top .btn{padding:0 14px} .wm{font-size:20px} }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>  <meta name="google-adsense-account" content="ca-pub-3760748824096274">
+  </head>
+<body>
+<script>document.documentElement.className+=" js";</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="pf" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="29" r="17"/><circle cx="53" cy="40" r="6"/><circle cx="21" cy="29" r="1.5" fill="currentColor"/><path d="M21 29 L24 5"/><path d="M17 8.5 Q20 5 24 5 C38 5 49 19 53 40"/><path d="M27 3.2 h7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><circle cx="16" cy="13.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9.5 14h.01M14.5 14h.01M8 21l2-4M16 21l-2-4"/></symbol>
+    <symbol id="i-coach" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8a2 2 0 0 1 2-2h12.5a2 2 0 0 1 1.9 1.4L21 12v4h-1.5M3 16h2M9.5 16h5"/><path d="M3 11h18M8 6v5M13 6v5"/><circle cx="7.3" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="2.5"/><path d="M5 10h14M8 21v-3M16 21v-3M8.5 14.5h.01M15.5 14.5h.01"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5L3 11l1.5-1.5 8 .5 4-4.5a1.8 1.8 0 0 1 2.5 2.5L14.5 12l.5 8L13.5 21.5 11 14z"/><path d="M6 17l2 1 1 2"/></symbol>
+    <symbol id="i-taxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h4l.5 2.5M4 16v-3l2-5h12l2 5v3H4z"/><path d="M4 16v2.5h3V16M17 16v2.5h3V16M7.5 13h.01M16.5 13h.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16v-3.5L6 7.5A2 2 0 0 1 7.8 6.5h8.4A2 2 0 0 1 18 7.5l2.5 5V16h-17z"/><path d="M3.5 12.5h17"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="index.html#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Pennyfar home"><svg aria-hidden="true" focusable="false"><use href="#pf"/></svg><span class="lk"><span class="wm">Pennyfar</span><span class="lk-tag">Let’s do a thing.</span></span></a>
+    <nav aria-label="Main"><a href="days-out/index.html">Days out</a><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a><a href="index.html#beta">Beta</a><a href="our-story/index.html">Our story</a></nav>
+    <a class="btn btn-primary btn-sm" href="https://pennyfar.co.uk/app/?today=1">Ideas for today</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="hero" aria-labelledby="h1">
+  <svg class="motif" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="21" cy="29" r="17"/><circle cx="53" cy="40" r="6"/><circle cx="21" cy="29" r="1.5" fill="currentColor"/><path d="M21 29 L24 5"/><path d="M17 8.5 Q20 5 24 5 C38 5 49 19 53 40"/><path d="M27 3.2 h7"/></svg>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="badge"><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Free pilot · days out on a budget</p>
+      <p class="tagline">Let’s do a Pennyfar thing.</p>
+      <h1 id="h1">What shall we do <span class="accent">today</span>?</h1>
+      <p class="lede">Leave now, home when you like, from anywhere in the UK. Add where you're starting from, who's coming and what you'd like to spend, and Pennyfar shows where you can go, with travel and entry tickets in one number and ideas that suit today's weather.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://pennyfar.co.uk/app/?today=1">Find something for today <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="https://pennyfar.co.uk/app/?today=0">Plan another day</a>
+      </div>
+      <ul class="reassure">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Anywhere in the UK</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free to use</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>No sign-up</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Entry tickets included</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Rain or shine ideas</li>
+      </ul>
+    </div>
+
+    <div class="device">
+      <div class="demo" id="demo">
+        <div class="demo-bar">
+          <span class="demo-app"><svg aria-hidden="true" focusable="false"><use href="#pf"/></svg>Pennyfar</span>
+          <span class="pill-tag">Example, not live fares</span>
+        </div>
+        <p class="demo-q" id="demoQ">What's in the kitty?</p>
+        <div class="chips" role="group" aria-labelledby="demoQ">
+          <a class="chip" href="https://pennyfar.co.uk/app/?from=53.80,-1.55&amp;at=Leeds&amp;c=e&amp;a=2&amp;b=25&amp;r=0&amp;today=0&amp;go=1" data-i="0" aria-pressed="false">£25</a>
+          <a class="chip" href="https://pennyfar.co.uk/app/?from=55.86,-4.25&amp;at=Glasgow&amp;c=s&amp;a=2&amp;b=50&amp;r=1&amp;today=0&amp;go=1" data-i="1" aria-pressed="true">£50</a>
+          <a class="chip" href="https://pennyfar.co.uk/app/?from=51.45,-2.59&amp;at=Bristol&amp;c=e&amp;a=2&amp;b=100&amp;r=1&amp;today=0&amp;go=1" data-i="2" aria-pressed="false">£100</a>
+        </div>
+        <div class="res" id="demoOut" aria-live="polite">
+          <span class="res-ico" aria-hidden="true"><svg><use href="#i-coach"/></svg></span>
+          <p class="res-meta"><span id="demoBudget">£50</span> <span id="demoFrom">from Glasgow</span> gets you to</p>
+          <p class="res-place" id="demoPlace">Edinburgh and back</p>
+          <p class="res-detail" id="demoDetail">for 2 adults by coach, about £26</p>
+        </div>
+        <div class="route" aria-hidden="true">
+          <svg viewBox="0 0 320 56" preserveAspectRatio="none" fill="none">
+            <path d="M14 40 C 90 4, 200 60, 306 16" stroke="#E7E3DA" stroke-width="3" stroke-linecap="round"/>
+            <path id="routeLine" d="M14 40 C 90 4, 200 60, 306 16" stroke="#C8743A" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+            <circle cx="14" cy="40" r="6" fill="#fff" stroke="#1E2A44" stroke-width="2.5"/>
+            <circle cx="306" cy="16" r="7" fill="#C8743A"/>
+            <circle cx="306" cy="16" r="12" fill="#C8743A" opacity=".18"/>
+          </svg>
+        </div>
+        <a class="demo-link" id="demoLink" href="https://pennyfar.co.uk/app/?from=55.86,-4.25&amp;at=Glasgow&amp;c=s&amp;a=2&amp;b=50&amp;r=1&amp;today=0&amp;go=1">See every £50 trip in the pilot →</a>
+        <p class="fine">Example estimates from three UK cities for 2 adults. Not live fares. Works from any UK postcode, for any group.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="block" id="how" aria-labelledby="howH">
+  <div class="sec-head reveal">
+    <p class="eyebrow">How it works</p>
+    <h2 id="howH">Five quick questions, then ideas for your day.</h2>
+  </div>
+  <ol class="steps">
+    <li class="card reveal"><span class="step-n" aria-hidden="true">1</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><h3>Where from, when, and who's coming?</h3><p>Use your location or a postcode, pick today or another day, say who's coming (with children's ages if they're joining you) and add a Railcard if you have one.</p></li>
+    <li class="card reveal"><span class="step-n" aria-hidden="true">2</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-wallet"/></svg></span><h3>What's in the kitty, and how are you travelling?</h3><p>Pick one budget for the whole group, then return or one-way and the ways you'd travel. Going today? We'll make sure you're home by the time you choose.</p></li>
+    <li class="card reveal"><span class="step-n" aria-hidden="true">3</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-map"/></svg></span><h3>Go!</h3><p>Every place in budget with travel and entry tickets added up, what suits today's weather, and what's left over for ice cream.</p></li>
+  </ol>
+  <div class="card modes-wrap reveal">
+    <p class="modes-label" id="modesL">Compares every way to travel</p>
+    <ul class="modes" aria-labelledby="modesL">
+      <li><svg aria-hidden="true"><use href="#i-train"/></svg>Train</li>
+      <li><svg aria-hidden="true"><use href="#i-coach"/></svg>Coach</li>
+      <li><svg aria-hidden="true"><use href="#i-bus"/></svg>Bus</li>
+      <li><svg aria-hidden="true"><use href="#i-plane"/></svg>Plane</li>
+      <li><svg aria-hidden="true"><use href="#i-taxi"/></svg>Taxi</li>
+      <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Uber</li>
+      <li><svg aria-hidden="true"><use href="#i-car"/></svg>Car</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="about" aria-labelledby="aboutH">
+  <div class="card why reveal">
+    <div class="why-art" aria-hidden="true"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="21" cy="29" r="17"/><circle cx="53" cy="40" r="6"/><circle cx="21" cy="29" r="1.5" fill="currentColor"/><path d="M21 29 L24 5"/><path d="M17 8.5 Q20 5 24 5 C38 5 49 19 53 40"/><path d="M27 3.2 h7"/></svg></div>
+    <div>
+      <p class="eyebrow">Why a penny-farthing?</p>
+      <h2 id="aboutH" class="quote">Same money. Further away.</h2>
+      <p class="tagline" style="font-size:20px">Make your pennies go far.</p>
+      <p>The penny-farthing's big front wheel covered more ground with every turn of the pedal. Pennyfar does the same for your budget. It's built by a parent, for anyone in the UK, to answer the question we all ask on a free Saturday morning: "what shall we do today, and what will it cost?"</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="ideas" aria-labelledby="ideasH">
+  <div class="sec-head">
+    <p class="eyebrow">Ideas</p>
+    <h2 id="ideasH">Days out for the time of year</h2>
+  </div>
+  <p><a href="days-out/christmas-holidays/index.html">Christmas holidays</a> (indoor ideas, free museums and festive train dates) · <a href="days-out/february-half-term-2027/index.html">February half-term 2027</a> · <a href="days-out/rainy-day/index.html">Rainy-day days out</a> · <a href="days-out/index.html#towns">Days out by train from 40+ towns and cities</a></p>
+</section>
+
+<section class="block" id="faq" aria-labelledby="faqH">
+  <div class="sec-head reveal">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="faqH">Straight answers</h2>
+  </div>
+  <div class="faq reveal">
+    <details><summary>Are the prices live?</summary><p>Partly. Train fares are real walk-up fares where we hold them for your station (a growing list, starting with Newbury); elsewhere they're estimates calibrated on real fares, marked "Est.", like the other travel prices. Entry tickets for attractions like Legoland, Chester Zoo, the Eden Project, Beamish and Folly Farm use each attraction's own "from" prices, dated in the app, and prices vary by date. Always check the final price before you book.</p></details>
+    <details><summary>Does it include entry tickets?</summary><p>Yes, for ticketed attractions: there's no point travelling all the way to Legoland without tickets. Each result shows "Travel + Entry = total for your group", using the cheapest mix of tickets for whoever's coming (family tickets too, when children are with you). English Heritage and National Trust members get into Stonehenge free; we don't assume membership, so take that off if it's you. Towns, cities and the seaside are free to visit.</p></details>
+    <details><summary>How does the weather work?</summary><p>We check the forecast for every destination for today and tomorrow (<a href="https://www.metoffice.gov.uk/" rel="noopener">Powered by Met Office data</a>; if a Met Office forecast is unavailable, weather data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a>). When rain is likely at most of the places you can reach, places with plenty to do indoors, such as cities with museums, come first, and you can tap Show outdoor.</p></details>
+    <details><summary>Can it send me ideas?</summary><p>If you'd like. In the app, tap "Turn on daily ideas" for one weather-aware idea at about 8am and a Friday-evening nudge for the weekend. It only asks for notification permission after you tap, works on Android and on iPhone when installed to the Home Screen, and you can stop it any time.</p></details>
+    <details><summary>Where does it work?</summary><p>Anywhere in the UK. Use your location or type a postcode or town, and Pennyfar finds your nearest station and 126 days out across England, Scotland, Wales and Northern Ireland, from cities with free museums to seaside towns and big attractions. Northern Ireland trips stay in Northern Ireland unless you fly.</p></details>
+    <details><summary>Is there an app?</summary><p>Yes. <a href="app/index.html">Open Pennyfar</a> on your phone and tap <strong>Install app</strong> (Android and Chrome), or Share, then Add to Home Screen (iPhone). It opens full screen and keeps working with saved fares when you lose signal.</p></details>
+    <details><summary>Does it cost anything?</summary><p>No. Pennyfar is free to use, and the pilot needs no sign-up.</p></details>
+    <details><summary>How is Pennyfar funded?</summary><p>Through affiliate links. When you click through to a partner to book a stay or something to do, we may earn a small commission at no extra cost to you. It never changes the order of results.</p></details>
+    <details><summary>What do you do with my location?</summary><p>It's used only to work out journeys from where you are, only with your permission, and you can type a postcode instead. Shared links round your start point to within about half a mile.</p></details>
+  </div>
+</section>
+
+<section class="beta on-navy reveal" id="beta" aria-labelledby="betaH">
+  <div class="beta-grid">
+    <div>
+      <p class="eyebrow">Early access</p>
+      <h2 id="betaH">Get early access</h2>
+      <p class="lead">The full version is launching spring 2027. Join the waitlist to try it first.</p>
+    </div>
+    <form class="form" id="wl" action="https://pennyfar.co.uk/api/waitlist" method="post" novalidate>
+      <div class="field"><label for="wlEmail">Email</label><input id="wlEmail" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="wlStatus" placeholder="you@example.com"></div>
+      <div class="field"><label for="wlPc">Postcode area <span class="opt">(optional, e.g. LS6)</span></label><input id="wlPc" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" maxlength="8" placeholder="LS6"></div>
+      <div class="hp" aria-hidden="true"><label for="wlWeb">Leave this empty</label><input id="wlWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="consent">We'll only email you about the Pennyfar beta. We keep your email and postcode area, nothing else. See our <a href="privacy/index.html">privacy policy</a>.</p>
+      <button class="btn btn-primary" type="submit" id="wlBtn">Join the waitlist</button>
+      <p class="status" id="wlStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<section class="block reveal" id="newsletter" aria-labelledby="newsH">
+  <div class="card news-card">
+    <p class="eyebrow">Newsletter</p>
+    <h2 id="newsH">Day out ideas by email</h2>
+    <p>Ideas for days out and ways to make your pennies go further, from Pennyfar, now and then. It's free and you can unsubscribe any time.</p>
+    <p><a class="btn btn-primary" href="https://pennyfar.substack.com" target="_blank" rel="noopener">Sign up on Substack<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>
+    <p class="fine">You sign up on Substack's own page, under their privacy policy. This page loads nothing from Substack.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand"><a class="brand" href="index.html" aria-label="Pennyfar home"><svg aria-hidden="true" focusable="false"><use href="#pf"/></svg><span class="lk"><span class="wm">Pennyfar</span><span class="lk-tag">Let’s do a thing.</span></span></a><p class="tagline"><span>Make your pennies go far.</span></p></div>
+    <div class="foot-main">
+      <div class="foot-cols">
+        <nav aria-labelledby="fExplore"><h2 class="foot-h" id="fExplore">Explore</h2><ul>
+          <li><a href="days-out/index.html">Days out near you</a></li>
+          <li><a href="days-out/index.html#towns">Days out by town</a></li>
+          <li><a href="days-out/from-newbury/index.html">From Newbury by train</a></li>
+          <li><a href="days-out/budget/50/index.html">Days out for £50</a></li>
+          <li><a href="days-out/rainy-day/index.html">Rainy days</a></li>
+          <li><a href="days-out/christmas-holidays/index.html">Christmas holidays</a></li>
+          <li><a href="days-out/february-half-term-2027/index.html">February half-term</a></li>
+          <li><a href="days-out/is-merlin-annual-pass-worth-it/index.html">Is a pass worth it?</a></li>
+        </ul></nav>
+        <nav aria-labelledby="fAbout"><h2 class="foot-h" id="fAbout">About</h2><ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="our-story/index.html">Our story</a></li>
+          <li><a href="privacy/index.html">Privacy</a></li>
+          <li><a href="terms/index.html">Terms</a></li>
+        </ul></nav>
+      </div>
+      <p class="foot-mail">Questions or ideas? <a href="mailto:hello.pennyfar@gmail.com">hello.pennyfar@gmail.com</a></p>
+      <p class="foot-small foot-sep" id="privacy">An independent project by Worthwhile Labs, Newbury, Berkshire. We don't sell personal data; waitlist emails are used only for the beta. Some links are affiliate links: if you book, we may earn a small commission at no extra cost to you.</p>
+      <p class="foot-small">© 2026 Pennyfar · Railcard, National Rail, Uber and other brand names belong to their owners.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky on-navy" id="sticky" aria-hidden="true">
+  <span>See how far your budget goes</span>
+  <a class="btn btn-primary btn-sm" href="https://pennyfar.co.uk/app/?today=1" tabindex="-1">Ideas for today</a>
+</div>
+
+<script>
+(function () {
+  // Mini demo: hard-coded example estimates (Pennyfar engine v0.18, 2 adults, coach, Sat 5 Dec 2026; work/neutral/demo_calc.js), three different starts
+  var EX = [
+    { b: 25, from: "from Leeds", place: "Manchester", detail: "one way for 2 adults by coach, about £13" },
+    { b: 50, from: "from Glasgow", place: "Edinburgh and back", detail: "for 2 adults by coach, about £26" },
+    { b: 100, from: "from Bristol", place: "Newquay and back", detail: "for 2 adults by coach, about £57" }
+  ];
+  var chips = document.querySelectorAll(".chip"), link = document.getElementById("demoLink");
+  var line = document.getElementById("routeLine");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function pick(i) {
+    var e = EX[i];
+    for (var j = 0; j < chips.length; j++) chips[j].setAttribute("aria-pressed", j === i ? "true" : "false");
+    document.getElementById("demoBudget").textContent = "£" + e.b;
+    document.getElementById("demoFrom").textContent = e.from;
+    document.getElementById("demoPlace").textContent = e.place;
+    document.getElementById("demoDetail").textContent = e.detail;
+    link.href = chips[i].getAttribute("href");
+    link.textContent = "See every £" + e.b + " trip in the pilot →";
+    if (line && !reduce && line.animate) line.animate([{ strokeDashoffset: 60 }, { strokeDashoffset: 0 }], { duration: 500, easing: "ease-out" });
+  }
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].setAttribute("role", "button");
+    chips[i].addEventListener("click", function (ev) { ev.preventDefault(); pick(+this.getAttribute("data-i")); });
+    chips[i].addEventListener("keydown", function (ev) { if (ev.key === " ") { ev.preventDefault(); pick(+this.getAttribute("data-i")); } });
+  }
+
+  // Header border once scrolled
+  var top = document.getElementById("top");
+  function onScroll() { top.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Sticky mobile CTA after the hero leaves the viewport
+  var bar = document.getElementById("sticky"), hero = document.getElementById("hero"), btn = bar.querySelector("a");
+  function setBar(on) {
+    bar.classList.toggle("show", on); bar.setAttribute("aria-hidden", on ? "false" : "true");
+    btn.tabIndex = on ? 0 : -1; document.body.classList.toggle("has-sticky", on);
+  }
+  // Scroll-in reveal (CSS disables it under prefers-reduced-motion)
+  var rev = document.querySelectorAll(".reveal");
+  setTimeout(function(){ for (var k = 0; k < rev.length; k++) rev[k].classList.add("in"); }, 1500);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { setBar(!es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(hero);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    for (var r = 0; r < rev.length; r++) io.observe(rev[r]);
+  } else {
+    for (var r2 = 0; r2 < rev.length; r2++) rev[r2].classList.add("in");
+  }
+
+  // Waitlist form
+  var f = document.getElementById("wl"), em = document.getElementById("wlEmail"), pc = document.getElementById("wlPc"),
+      st = document.getElementById("wlStatus"), sb = document.getElementById("wlBtn");
+  var RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function say(t, kind) { st.textContent = t; st.className = "status" + (kind ? " " + kind : ""); }
+  var MSG = {
+    invalid_email: "That email doesn't look right. Please check it.",
+    invalid_postcode: "Postcode area should look like LS6, or leave it blank.",
+    rate_limited: "Too many tries. Please wait a minute and try again.",
+    waitlist_not_open: "The waitlist is opening shortly. Please check back soon."
+  };
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    em.removeAttribute("aria-invalid"); pc.removeAttribute("aria-invalid");
+    if (!RE.test(em.value.trim())) { em.setAttribute("aria-invalid", "true"); say(MSG.invalid_email, "err"); em.focus(); return; }
+    sb.disabled = true; sb.textContent = "Joining…"; say("");
+    fetch("/api/waitlist", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: em.value.trim(), postcode: pc.value.trim(), website: document.getElementById("wlWeb").value }) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: r.status === 503 ? "waitlist_not_open" : "server" }; }); })
+      .then(function (d) {
+        if (d.ok) {
+          say(d.already ? "You're already on the list. We'll be in touch about the beta." : "You're on the list! We'll email you when the beta opens.", "ok");
+          f.reset();
+        } else {
+          if (d.error === "invalid_email") em.setAttribute("aria-invalid", "true");
+          if (d.error === "invalid_postcode") pc.setAttribute("aria-invalid", "true");
+          say(MSG[d.error] || "Something went wrong. Please try again.", "err");
+        }
+      })
+      .catch(function () { say("Couldn't reach Pennyfar. Check your connection and try again.", "err"); })
+      .then(function () { sb.disabled = false; sb.textContent = "Join the waitlist"; });
+  });
+})();
+</script>
+</body></html>
