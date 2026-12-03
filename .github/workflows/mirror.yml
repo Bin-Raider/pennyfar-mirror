@@ -1,0 +1,48 @@
+# Standby static copy of https://pennyfar.co.uk on GitHub Pages (https://bin-raider.github.io/pennyfar-mirror/), refreshed nightly.
+# Lives in the PUBLIC repo Bin-Raider/pennyfar-mirror (public repos run standard runners free). Replaces the mirror half of the old
+# Hark nightly backup. Source copy: work/autonomy/github/mirror/mirror.yml in the Hark sandbox.
+name: mirror
+on:
+  schedule:
+    - cron: '17 3 * * *'
+      timezone: 'Europe/London'
+  workflow_dispatch: {}
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Crawl the live site
+        run: |
+          set -e
+          mkdir -p /tmp/crawl && cd /tmp/crawl
+          curl -sf https://pennyfar.co.uk/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' > urls.txt
+          echo https://pennyfar.co.uk/ >> urls.txt; echo https://pennyfar.co.uk/app/ >> urls.txt
+          n=$(wc -l < urls.txt); echo "urls: $n"; [ "$n" -ge 100 ] || { echo "sitemap looks wrong ($n urls): keeping yesterday's copy"; exit 1; }
+          wget -q -x -nH -p -E -k --restrict-file-names=windows -e robots=off -i urls.txt || true
+          rm -f urls.txt
+          pages=$(find . -name '*.html' | wc -l); echo "pages: $pages"
+          [ "$pages" -ge 100 ] && [ -f index.html ] && [ -f app/index.html ] || { echo "crawl incomplete ($pages pages): keeping yesterday's copy"; exit 1; }
+      - name: Replace the copy (keeps .github)
+        run: |
+          rsync -a --delete --exclude .git --exclude .github /tmp/crawl/ ./
+          touch .nojekyll
+          printf 'Standby static copy of https://pennyfar.co.uk, refreshed nightly. Live features (fares, weather, polls) need the main site.\n' > README.md
+          git config user.name "pennyfar-bot"; git config user.email "pennyfar-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -q -m "Mirror $(date -u +%F)"
+          git push origin HEAD:main
+      - name: Check the standby copy answers
+        run: |
+          sleep 60
+          for p in / /days-out/bath/; do echo "$p $(curl -s -o /dev/null -w '%{http_code}' https://bin-raider.github.io/pennyfar-mirror$p)"; done
