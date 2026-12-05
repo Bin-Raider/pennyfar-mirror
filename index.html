@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB"><head>
+<html lang="en-GB" class="pf-light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="1WHgPU70Lpg2vOrnlOq6MtkqXtA_5tgIZDVca-5sjOE">
 <title>Pennyfar – Cheap days out near you, on your budget</title>
 <meta name="description" content="Let’s do a Pennyfar thing. Days out from anywhere in the UK: add your postcode, who's coming and a budget to see where you can go today. Free to use.">
@@ -143,7 +143,7 @@ h2{font-weight:800;font-size:clamp(30px,6.5vw,44px);line-height:1.1;margin:0 0 1
 
 .why{display:grid;gap:var(--s4);align-items:center;padding:var(--s4) var(--s3);overflow:hidden;position:relative}
 .why-art{color:var(--copper);display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,rgba(200,116,58,.12),transparent 65%);border-radius:var(--r);min-height:200px}
-.why-art svg{width:min(280px,80%);height:auto}
+.why-art svg,.why-art img{width:min(280px,80%);height:auto}
 .quote{font-family:var(--head);font-weight:800;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em;line-height:1.2;margin:0 0 var(--s2);color:var(--copper-ink)}
 .why p{margin:0;color:var(--muted)}
 
@@ -241,13 +241,139 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
   *,*::before,*::after{transition:none!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}
 }
-</style>  <meta name="google-adsense-account" content="ca-pub-3760748824096274">
+</style><style>/* ===== v0.32 Christmas skin, shared by the app (/app/) and the landing page (/) since v0.37: site/xmas/skin.css, inlined by build.sh into both.
+   html.pf-xmas is set by site/xmas/skin.js while data/season.json says the season is on (03/12/2026 to 06/01/2027 23:59 London; off 07/01/2027 00:00 with no deploy).
+   Palette only: Copper #C8743A, Navy #1E2A44, Green #3E8E6A, Sunbeam #F2C14E, Cream #F7F1E6. Text colours are unchanged, so every AA ratio holds:
+   navy on the frosted header (#F1F4F8 at its lightest) 13.4:1; dark #EEF0F4 on #1B2438 13.9:1. The snow cap / holly / fairy lights are decoration only.
+   .pf-xbar = the page's header (app .x-bar, landing header.top). html.pf-light = a page with no dark mode (the landing): the dark rules skip it. */
+.x-cap { display: none; }
+.pf-xmas .x-cap { display: inline; }
+.pf-xmas .pf-xbar { background: linear-gradient(180deg, color-mix(in srgb, #e9eef5 70%, var(--bg)) 0%, color-mix(in srgb, var(--bg) 90%, transparent) 100%); }
+.pf-xmas .pf-xbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; pointer-events: none; opacity: .9;
+  background: radial-gradient(circle at 50% 50%, #f2c14e 0 1.5px, transparent 2px) 0 0 / 16px 4px repeat-x; }
+@media (prefers-color-scheme: dark) {
+  html.pf-xmas:not(.pf-light) .pf-xbar { background: linear-gradient(180deg, color-mix(in srgb, #2a3654 55%, var(--bg)) 0%, color-mix(in srgb, var(--bg) 88%, transparent) 100%); }
+  html:not(.pf-light) .x-cap-snow { fill: #eef0f4; stroke: none; }
+}
+/* the snow cap over an <img> mark (landing): same cap, same place as on the app's inline mark */
+.pfm-w { position: relative; display: block; flex: none; line-height: 0; }
+.pfm-cap { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* snow v2: the canvas sits BEHIND the cards (z-index -1 under the in-flow content, above the page colour, which stays on <html>;
+   <body> goes transparent while the skin is on), so flakes show in the margins and gaps and never over a card. */
+#pfSnow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+html.pf-xmas { background-color: var(--bg); }
+.pf-xmas body { background: transparent; }
+@media (prefers-reduced-motion: reduce) { #pfSnow { display: none; } }</style>
+<script>/* v0.37 shared Christmas skin engine: the app (/app/) and the landing page (/) both inline this file (site/xmas/skin.js, via build.sh).
+   html.pf-xmas while the season is on (data/season.json -> {on, s, e}, the same window as PF_DATA.fest), so it turns off on 07/01/2027 00:00 London with no deploy.
+   Snow: off with prefers-reduced-motion or the app's About switch "Falling snow" (localStorage pf-nosnow, same origin). html.pf-light = a page with no dark mode. */
+(function () {
+  var SEASON = {"on": true, "s": 1796256000000, "e": 1799280000000}, D = document.documentElement;
+  function on() { var t = Date.now(); return !!(SEASON && SEASON.on && t >= SEASON.s && t < SEASON.e); }
+  function isDark() { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) && !D.classList.contains("pf-light"); }
+  // the skin: frosty header, snow cap + holly on the logo, light snow (off with reduced motion or the About switch "Falling snow")
+  // v0.32 snow v2 (Matt 03/12/2026: grey dots "looked like dirt on the screen"): white flakes with a soft navy shadow, drawn on a canvas BEHIND the cards
+  // (#pfSnow z-index -1, body transparent while .pf-xmas, html keeps the page colour), clipped below the header so nothing falls behind the brand.
+  // Round flakes 2-5 px with soft edges, plus a few six-point snowflakes drawn as paths; gentle sway, varied speed and opacity. Dark mode: white, no shadow.
+  var SNOW = { c: null, raf: 0, f: [], last: 0, top: 0, sp: null, dark: null };
+  function snowOff() { try { return localStorage.getItem("pf-nosnow") === "1"; } catch (e) { return false; } }
+  function snowWanted() { return on() && !snowOff() && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function snowStop() { if (SNOW.raf) cancelAnimationFrame(SNOW.raf); SNOW.raf = 0; if (SNOW.c && SNOW.c.parentNode) SNOW.c.parentNode.removeChild(SNOW.c); SNOW.c = null; SNOW.g = null; SNOW.f = []; SNOW.sp = null; SNOW.dark = null; }
+  // a flake fades out while it is behind words on the bare page (a heading, a paragraph): it can fall past a line but never shows through letters.
+  // Hit test the point, then measure the character the caret lands on (padded by the flake size); controls and pictures count whole.
+  var SNOW_BOX = /^(BUTTON|INPUT|SELECT|TEXTAREA|IMG|SVG|USE|PATH|VIDEO|CANVAS|IFRAME)$/;
+  function snowBehindText(x, y, r) {
+    var el = document.elementFromPoint(x, y); if (!el || el === document.body || el === document.documentElement) return false;
+    if (SNOW_BOX.test(String(el.tagName).toUpperCase())) return true;
+    var n = null, o = 0, cp;
+    if (document.caretPositionFromPoint) { cp = document.caretPositionFromPoint(x, y); if (cp) { n = cp.offsetNode; o = cp.offset; } }
+    else if (document.caretRangeFromPoint) { cp = document.caretRangeFromPoint(x, y); if (cp) { n = cp.startContainer; o = cp.startOffset; } }
+    if (!n || n.nodeType !== 3 || !n.data.length) return false;
+    var rg = document.createRange(), px = r + 6, py = r * 0.6 + 3; // the line box already carries the leading
+    for (var k = Math.max(0, o - 1); k <= Math.min(n.data.length - 1, o); k++) {
+      rg.setStart(n, k); rg.setEnd(n, k + 1); var b = rg.getBoundingClientRect();
+      if (b.width && x > b.left - px && x < b.right + px && y > b.top - py && y < b.bottom + py) return true;
+    }
+    return false;
+  }
+  // one sprite per shape, drawn once (white + soft navy shadow in light mode, white with a faint glow in dark), then scaled per flake
+  function snowSprites(dark) {
+    var r = Math.min(window.devicePixelRatio || 1, 2), mk = function (R, draw) {
+      var c = document.createElement("canvas"), P = 4, S = Math.ceil((R + P) * 2 * r), g = c.getContext && c.getContext("2d"); if (!g || !g.setTransform) return null;
+      c.width = S; c.height = S; g.setTransform(r, 0, 0, r, S / 2, S / 2);
+      g.shadowColor = dark ? "rgba(255,255,255,.35)" : "rgba(30,42,68,.7)"; g.shadowBlur = (dark ? 2 : 1.7) * r; g.shadowOffsetY = dark ? 0 : 0.7 * r;
+      draw(g, R); return { c: c, R: R + P };
+    };
+    var dot = mk(5, function (g, R) { var gr = g.createRadialGradient && g.createRadialGradient(0, 0, 0, 0, 0, R);
+      if (gr && gr.addColorStop) { gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.55, "#ffffff"); gr.addColorStop(1, "rgba(255,255,255,0.9)"); g.fillStyle = gr; } else g.fillStyle = "#ffffff"; g.beginPath(); g.arc(0, 0, R, 0, 6.2832); g.fill(); });
+    var star = mk(10, function (g, R) {
+      g.strokeStyle = "#ffffff"; g.lineCap = "round"; g.lineWidth = 1.35; g.beginPath();
+      for (var i = 0; i < 6; i++) { var a = i * 1.0472, ca = Math.cos(a), sa = Math.sin(a), b, k;
+        g.moveTo(0, 0); g.lineTo(ca * R, sa * R);
+        for (k = 0; k < 2; k++) { var d = R * (k ? 0.72 : 0.45), l = R * (k ? 0.2 : 0.3), mx = ca * d, my = sa * d;
+          for (b = -1; b <= 1; b += 2) { var a2 = a + b * 0.75; g.moveTo(mx, my); g.lineTo(mx + Math.cos(a2) * l, my + Math.sin(a2) * l); } } }
+      g.stroke(); g.fillStyle = "#ffffff"; g.beginPath(); g.arc(0, 0, 1.4, 0, 6.2832); g.fill(); });
+    return dot && star ? { dot: dot, star: star } : null;
+  }
+  function snowFlake(i, anyY) {
+    var st = i % 6 === 0, rnd = Math.random(), r = st ? 8 + Math.random() * 4 : 2.3 + Math.pow(rnd, 1.1) * 2.7;
+    // on a phone the cards fill most of the width, so a share of the dots falls in the side gutters, where they show
+    var gw = SNOW.gut, x = !st && gw && Math.random() < 0.45 ? (Math.random() < 0.5 ? Math.random() * gw : innerWidth - Math.random() * gw) : Math.random() * innerWidth;
+    return { s: st, x: x, y: anyY ? SNOW.top + Math.random() * (innerHeight - SNOW.top) : SNOW.top - r - 2, r: r,
+      v: (st ? 16 : 14) + r * 4 + Math.random() * 14, w: Math.random() * 6.28, ws: 0.5 + Math.random() * 0.9, sw: 0.25 + Math.random() * 0.55,
+      o: st ? 0.88 + Math.random() * 0.12 : 0.62 + Math.random() * 0.38, a: Math.random() * 1.05, va: (Math.random() - 0.5) * 0.6, m: anyY ? 1 : 0, t: 1 }; // a new flake fades in under the header
+  }
+  function snowSize() { var c = SNOW.c; if (!c) return; var r = Math.min(window.devicePixelRatio || 1, 2); c.width = Math.round(innerWidth * r); c.height = Math.round(innerHeight * r); SNOW.g.setTransform(r, 0, 0, r, 0, 0);
+    var bar = document.querySelector(".pf-xbar"); SNOW.top = bar ? Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) : 0;
+    var gl = 0; [].some.call(document.querySelectorAll(".x-card, .card"), function (e) { var b = e.getBoundingClientRect(); return b.width ? (gl = b.left, true) : false; }); SNOW.gut = gl > 6 && gl < 40 ? gl + 2 : 0; // phone gutters only
+    var n = Math.max(24, Math.min(40, Math.round(innerWidth / 10)));
+    while (SNOW.f.length < n) SNOW.f.push(snowFlake(SNOW.f.length, true));
+    SNOW.f.length = n; c.setAttribute("data-flakes", n); }
+  function snowTick(ts) {
+    if (!SNOW.c) return;
+    SNOW.raf = requestAnimationFrame(snowTick);
+    if (document.hidden || ts - SNOW.last < 33) return; // ~30 frames a second
+    var dt = SNOW.last ? Math.min((ts - SNOW.last) / 1000, 0.1) : 0.033; SNOW.last = ts;
+    var g = SNOW.g, dark = isDark();
+    if (dark !== SNOW.dark) { SNOW.dark = dark; try { SNOW.sp = snowSprites(dark); } catch (e) { SNOW.sp = null; } } // no sprites: plain white dots
+    var T = SNOW.top, H = innerHeight, hit = typeof document.elementFromPoint === "function", fn = SNOW.n = (SNOW.n || 0) + 1;
+    g.clearRect(0, 0, innerWidth, H);
+    g.save(); g.beginPath(); g.rect(0, T, innerWidth, H - T); g.clip(); // nothing behind the frosted header
+    SNOW.f.forEach(function (f, i) {
+      f.y += f.v * dt; f.w += dt * f.ws; f.x += Math.sin(f.w) * f.sw * dt * 30; f.a += f.va * dt;
+      if (f.y > H + f.r + 4 || f.x < -14 || f.x > innerWidth + 14) { SNOW.f[i] = f = snowFlake(i, false); }
+      if (hit && (f.s || (i + fn) % 2 === 0)) { try { f.t = snowBehindText(f.x, f.y + f.r * 0.5, f.r) ? 0 : 1; } catch (e) { hit = false; } } // six-point flakes every frame, dots every other
+      f.m += Math.max(-dt * 12, Math.min(dt * 6, f.t - f.m)); // quick out (no grey half-flakes lingering by the words), a little gentler back in
+      var al = (dark ? Math.min(1, f.o + 0.25) : f.o) * f.m; if (al < 0.03) return; // brighter on the dark page, so a dot reads white, not grey
+      g.globalAlpha = al;
+      if (!SNOW.sp) { g.fillStyle = "#ffffff"; g.beginPath(); g.arc(f.x, f.y, f.s ? 3 : f.r, 0, 6.2832); g.fill(); return; }
+      var sp = f.s ? SNOW.sp.star : SNOW.sp.dot, k = f.r / (sp.R - 4), h = sp.R * k;
+      if (f.s) { g.save(); g.translate(f.x, f.y); g.rotate(f.a); g.drawImage(sp.c, -h, -h, h * 2, h * 2); g.restore(); }
+      else g.drawImage(sp.c, f.x - h, f.y - h, h * 2, h * 2);
+    });
+    g.restore(); g.globalAlpha = 1;
+  }
+  function snowStart() {
+    if (SNOW.c || !snowWanted()) return;
+    var c = document.createElement("canvas"), g0 = null; c.id = "pfSnow"; c.setAttribute("aria-hidden", "true");
+    try { g0 = c.getContext && c.getContext("2d"); } catch (e) {}
+    if (!g0 || !g0.setTransform || typeof requestAnimationFrame !== "function") return; // no 2D canvas: no snow, nothing else changes
+    document.body.insertBefore(c, document.body.firstChild); SNOW.c = c; SNOW.g = g0; SNOW.last = 0; snowSize(); SNOW.raf = requestAnimationFrame(snowTick);
+  }
+  function apply() { var o = on(); D.classList.toggle("pf-xmas", o); if (document.body) { if (snowWanted()) snowStart(); else snowStop(); } return o; }
+  function auto() { apply(); setInterval(function () { if (D.classList.contains("pf-xmas") !== on()) apply(); }, 60000); } // the landing page; the app runs its own minute check
+  window.addEventListener("resize", function () { if (SNOW.c) snowSize(); });
+  try { var mq = window.matchMedia("(prefers-reduced-motion: reduce)"); (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(function () { if (document.body) apply(); }); } catch (e) {}
+  D.classList.toggle("pf-xmas", on()); // before first paint: no flash of the plain header
+  window.PFxmas = { on: on, apply: apply, auto: auto, start: snowStart, stop: snowStop, wanted: snowWanted, off: snowOff, season: SEASON };
+})();</script>
+  <meta name="p:domain_verify" content="19d50a49b8bc07e8dff8d0359375d6d9"/>
+    <meta name="google-adsense-account" content="ca-pub-3760748824096274">
   </head>
 <body>
 <script>document.documentElement.className+=" js";</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="pf" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="29" r="17"/><circle cx="53" cy="40" r="6"/><circle cx="21" cy="29" r="1.5" fill="currentColor"/><path d="M21 29 L24 5"/><path d="M17 8.5 Q20 5 24 5 C38 5 49 19 53 40"/><path d="M27 3.2 h7"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
@@ -264,20 +390,20 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
 </svg>
 <a class="skip" href="index.html#main">Skip to content</a>
 
-<header class="top" id="top">
+<header class="top pf-xbar" id="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Pennyfar home"><img class="pfm" src="pf-mark.svg" alt="" width="40" height="34" decoding="async"><span class="lk"><span class="wm">Pennyfar</span><span class="lk-tag">Let’s do a thing.</span></span></a>
-    <nav aria-label="Main"><a href="days-out/index.html">Days out</a><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a><a href="index.html#beta">Beta</a><a href="our-story/index.html">Our story</a></nav>
+    <a class="brand" href="index.html" aria-label="Pennyfar home"><span class="pfm-w"><img class="pfm" src="pf-mark.svg" alt="" width="40" height="34" decoding="async"><svg class="pfm-cap" viewBox="0 0 512 441" aria-hidden="true" focusable="false"><g class="x-cap" transform="translate(-68 -82) scale(12)"><path class="x-cap-snow" d="M8.6 15.2C10 9.4 15 6.6 21 6.6s11 2.8 12.4 8.6c-1.8-1.1-3 .8-4.7-.3-1.8-1.1-3 .9-4.8-.1-1.8-1-3 .9-4.8-.1-1.8-1-3 .9-4.8-.1-1.7-1-2.9.7-4.6.1z" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/><path d="M11.6 8.4c1.4-1.9 3.6-2.2 4.9-1.3-1.5.4-1.3 1.9-2.8 1.7-.9 1.1-1.9.4-2.1-.4z" fill="#3e8e6a"/><path d="M19.4 8.1c-1-2.1-3.1-2.8-4.6-2.1 1.4.6 1 2 2.6 2.1.7 1.2 1.8.7 2 0z" fill="#3e8e6a"/><circle cx="16.4" cy="8.6" r="1.35" fill="#c8743a"/><circle cx="18" cy="9.5" r="1.1" fill="#c8743a"/></g></svg></span><span class="lk"><span class="wm">Pennyfar</span><span class="lk-tag">Let’s do a thing.</span></span></a>
+    <nav aria-label="Main"><a href="days-out/index.html">Days out</a><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a><a href="about/index.html">About</a><a href="our-story/index.html">Our story</a><a href="articles/index.html">Tips</a><a href="pennys-worth/index.html">Penny’s Worth</a></nav>
     <a class="btn btn-primary btn-sm" href="https://pennyfar.co.uk/app/?today=1">Ideas for today</a>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="hero" aria-labelledby="h1">
-  <svg class="motif" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="21" cy="29" r="17"/><circle cx="53" cy="40" r="6"/><circle cx="21" cy="29" r="1.5" fill="currentColor"/><path d="M21 29 L24 5"/><path d="M17 8.5 Q20 5 24 5 C38 5 49 19 53 40"/><path d="M27 3.2 h7"/></svg>
+  <img class="motif" src="pf-mark.svg" alt="" aria-hidden="true" width="520" height="448" decoding="async" loading="lazy">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="badge"><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Free pilot · days out on a budget</p>
+      <p class="badge"><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Free to use · days out on a budget</p>
       <p class="tagline">Let’s do a Pennyfar thing.</p>
       <h1 id="h1">What shall we do <span class="accent">today</span>?</h1>
       <p class="lede">Leave now, home when you like, from anywhere in the UK. Add where you're starting from, who's coming and what you'd like to spend, and Pennyfar shows where you can go, with travel and entry tickets in one number and ideas that suit today's weather.</p>
@@ -298,7 +424,7 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
       <div class="demo" id="demo">
         <div class="demo-bar">
           <span class="demo-app"><img class="pfm" src="pf-mark.svg" alt="" width="26" height="22" decoding="async">Pennyfar</span>
-          <span class="pill-tag">Example, not live fares</span>
+          <span class="pill-tag">Example estimates</span>
         </div>
         <p class="demo-q" id="demoQ">What's in the kitty?</p>
         <div class="chips" role="group" aria-labelledby="demoQ">
@@ -321,7 +447,7 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
             <circle cx="306" cy="16" r="12" fill="#C8743A" opacity=".18"/>
           </svg>
         </div>
-        <a class="demo-link" id="demoLink" href="https://pennyfar.co.uk/app/?from=55.86,-4.25&amp;at=Glasgow&amp;c=s&amp;a=2&amp;b=50&amp;r=1&amp;today=0&amp;go=1">See every £50 trip in the pilot →</a>
+        <a class="demo-link" id="demoLink" href="https://pennyfar.co.uk/app/?from=55.86,-4.25&amp;at=Glasgow&amp;c=s&amp;a=2&amp;b=50&amp;r=1&amp;today=0&amp;go=1">See every £50 trip in the app →</a>
         <p class="fine">Example estimates from three UK cities for 2 adults. Not live fares. Works from any UK postcode, for any group.</p>
       </div>
     </div>
@@ -355,7 +481,7 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
 
 <section class="block" id="about" aria-labelledby="aboutH">
   <div class="card why reveal">
-    <div class="why-art" aria-hidden="true"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="21" cy="29" r="17"/><circle cx="53" cy="40" r="6"/><circle cx="21" cy="29" r="1.5" fill="currentColor"/><path d="M21 29 L24 5"/><path d="M17 8.5 Q20 5 24 5 C38 5 49 19 53 40"/><path d="M27 3.2 h7"/></svg></div>
+    <div class="why-art" aria-hidden="true"><img src="pf-mark.svg" alt="" width="280" height="241" decoding="async" loading="lazy"></div>
     <div>
       <p class="eyebrow">Why a penny-farthing?</p>
       <h2 id="aboutH" class="quote">Same money. Further away.</h2>
@@ -379,35 +505,18 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
     <h2 id="faqH">Straight answers</h2>
   </div>
   <div class="faq reveal">
-    <details><summary>Are the prices live?</summary><p>Partly. Train fares are real walk-up fares where we hold them for your station (a growing list, starting with Newbury); elsewhere they're estimates calibrated on real fares, marked "Est.", like the other travel prices. Entry tickets for attractions like Legoland, Chester Zoo, the Eden Project, Beamish and Folly Farm use each attraction's own "from" prices, dated in the app, and prices vary by date. Always check the final price before you book.</p></details>
+    <details><summary>Are the prices live?</summary><p>Partly. Train fares are real walk-up fares where we hold them for your station (a small but growing list of stations); elsewhere they're estimates calibrated on real fares, marked "Est.", like the other travel prices. Entry tickets for attractions like Legoland, Chester Zoo, the Eden Project, Beamish and Folly Farm use each attraction's own "from" prices, dated in the app, and prices vary by date. Always check the final price before you book.</p></details>
     <details><summary>Does it include entry tickets?</summary><p>Yes, for ticketed attractions: there's no point travelling all the way to Legoland without tickets. Each result shows "Travel + Entry = total for your group", using the cheapest mix of tickets for whoever's coming (group tickets too, when under-16s are with you). English Heritage and National Trust members get into Stonehenge free; we don't assume membership, so take that off if it's you. Towns, cities and the seaside are free to visit.</p></details>
     <details><summary>How does the weather work?</summary><p>We check the forecast for every destination for today and tomorrow (<a href="https://www.metoffice.gov.uk/" rel="noopener">Powered by Met Office data</a>; if a Met Office forecast is unavailable, weather data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a>). When rain is likely at most of the places you can reach, places with plenty to do indoors, such as cities with museums, come first, and you can tap Show outdoor.</p></details>
     <details><summary>Can it send me ideas?</summary><p>If you'd like. In the app, tap "Turn on daily ideas" for one weather-aware idea at about 8am and a Friday-evening nudge for the weekend. It only asks for notification permission after you tap, works on Android and on iPhone when installed to the Home Screen, and you can stop it any time.</p></details>
-    <details><summary>Where does it work?</summary><p>Anywhere in the UK. Use your location or type a postcode or town, and Pennyfar finds your nearest station and 464 days out across England, Scotland, Wales and Northern Ireland, from cities with free museums to seaside towns and big attractions. Northern Ireland trips stay in Northern Ireland unless you fly.</p></details>
+    <details><summary>Where does it work?</summary><p>Anywhere in the UK. Use your location or type a postcode or town, and Pennyfar finds your nearest station and 544 days out across England, Scotland, Wales and Northern Ireland, from cities with free museums to seaside towns and big attractions. Northern Ireland trips stay in Northern Ireland unless you fly.</p></details>
     <details><summary>Is there an app?</summary><p>Yes. <a href="app/index.html">Open Pennyfar</a> on your phone and tap <strong>Install app</strong> (Android and Chrome), or Share, then Add to Home Screen (iPhone). It opens full screen and keeps working with saved fares when you lose signal.</p></details>
-    <details><summary>Does it cost anything?</summary><p>No. Pennyfar is free to use, and the pilot needs no sign-up.</p></details>
+    <details><summary>Does it cost anything?</summary><p>No. Pennyfar is free to use and needs no sign-up.</p></details>
     <details><summary>How is Pennyfar funded?</summary><p>Through affiliate links. When you click through to a partner to book a stay or something to do, we may earn a small commission at no extra cost to you. It never changes the order of results.</p></details>
     <details><summary>What do you do with my location?</summary><p>It's used only to work out journeys from where you are, only with your permission, and you can type a postcode instead. Shared links round your start point to within about half a mile.</p></details>
   </div>
 </section>
 
-<section class="beta on-navy reveal" id="beta" aria-labelledby="betaH">
-  <div class="beta-grid">
-    <div>
-      <p class="eyebrow">Early access</p>
-      <h2 id="betaH">Get early access</h2>
-      <p class="lead">The full version is launching spring 2027. Join the waitlist to try it first.</p>
-    </div>
-    <form class="form" id="wl" action="https://pennyfar.co.uk/api/waitlist" method="post" novalidate>
-      <div class="field"><label for="wlEmail">Email</label><input id="wlEmail" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="wlStatus" placeholder="you@example.com"></div>
-      <div class="field"><label for="wlPc">Postcode area <span class="opt">(optional, e.g. LS6)</span></label><input id="wlPc" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" maxlength="8" placeholder="LS6"></div>
-      <div class="hp" aria-hidden="true"><label for="wlWeb">Leave this empty</label><input id="wlWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <p class="consent">We'll only email you about the Pennyfar beta. We keep your email and postcode area, nothing else. See our <a href="privacy/index.html">privacy policy</a>.</p>
-      <button class="btn btn-primary" type="submit" id="wlBtn">Join the waitlist</button>
-      <p class="status" id="wlStatus" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
 <section class="block reveal" id="newsletter" aria-labelledby="newsH">
   <div class="card news-card">
     <p class="eyebrow">Newsletter</p>
@@ -428,8 +537,6 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
         <nav aria-labelledby="fExplore"><h2 class="foot-h" id="fExplore">Explore</h2><ul>
           <li><a href="days-out/index.html">Days out near you</a></li>
           <li><a href="days-out/index.html#towns">Days out by town</a></li>
-          <li><a href="days-out/from-newbury/index.html">From Newbury by train</a></li>
-          <li><a href="days-out/budget/50/index.html">Days out for £50</a></li>
           <li><a href="days-out/rainy-day/index.html">Rainy days</a></li>
           <li><a href="days-out/christmas-holidays/index.html">Christmas holidays</a></li>
           <li><a href="days-out/february-half-term-2027/index.html">February half-term</a></li>
@@ -437,13 +544,16 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
         </ul></nav>
         <nav aria-labelledby="fAbout"><h2 class="foot-h" id="fAbout">About</h2><ul>
           <li><a href="app/index.html">Open the app</a></li>
-          <li><a href="our-story/index.html">Our story</a></li>
+          <li><a href="about/index.html">About Pennyfar</a></li>
+          <li><a href="our-story/index.html">Our story</a></li><li><a href="articles/index.html">Tips</a></li><li><a href="pennys-worth/index.html">Penny’s Worth</a></li>
+          <li><a href="contact/index.html">Contact</a></li>
           <li><a href="privacy/index.html">Privacy</a></li>
           <li><a href="terms/index.html">Terms</a></li>
         </ul></nav>
       </div>
       <p class="foot-mail">Questions or ideas? <a href="mailto:hello.pennyfar@gmail.com">hello.pennyfar@gmail.com</a></p>
-      <p class="foot-small foot-sep" id="privacy">An independent project by Worthwhile Labs, Newbury, Berkshire. We don't sell personal data; waitlist emails are used only for the beta. Some links are affiliate links: if you book, we may earn a small commission at no extra cost to you.</p>
+      <p class="foot-mail" id="follow">Follow Pennyfar: <a href="https://www.facebook.com/pennyfaruk" target="_blank" rel="noopener" aria-label="Pennyfar on Facebook (opens in a new tab)">Facebook</a> · <a href="https://www.instagram.com/pennyfar.app/" target="_blank" rel="noopener" aria-label="Pennyfar on Instagram (opens in a new tab)">Instagram</a> · <a href="https://www.tiktok.com/@pennyfar.app" target="_blank" rel="noopener" aria-label="Pennyfar on TikTok (opens in a new tab)">TikTok</a> · <a href="https://www.pinterest.com/pennyfaruk/" target="_blank" rel="noopener" aria-label="Pennyfar on Pinterest (opens in a new tab)">Pinterest</a></p>
+      <p class="foot-small foot-sep" id="privacy">An independent project by Worthwhile Labs. We don't sell personal data. Some links are affiliate links: if you book, we may earn a small commission at no extra cost to you.</p>
       <p class="foot-small">© 2026 Pennyfar · Railcard, National Rail, Uber and other brand names belong to their owners.</p>
     </div>
   </div>
@@ -473,7 +583,7 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
     document.getElementById("demoPlace").textContent = e.place;
     document.getElementById("demoDetail").textContent = e.detail;
     link.href = chips[i].getAttribute("href");
-    link.textContent = "See every £" + e.b + " trip in the pilot →";
+    link.textContent = "See every £" + e.b + " trip in the app →";
     if (line && !reduce && line.animate) line.animate([{ strokeDashoffset: 60 }, { strokeDashoffset: 0 }], { duration: 500, easing: "ease-out" });
   }
   for (var i = 0; i < chips.length; i++) {
@@ -506,38 +616,7 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
     for (var r2 = 0; r2 < rev.length; r2++) rev[r2].classList.add("in");
   }
 
-  // Waitlist form
-  var f = document.getElementById("wl"), em = document.getElementById("wlEmail"), pc = document.getElementById("wlPc"),
-      st = document.getElementById("wlStatus"), sb = document.getElementById("wlBtn");
-  var RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  function say(t, kind) { st.textContent = t; st.className = "status" + (kind ? " " + kind : ""); }
-  var MSG = {
-    invalid_email: "That email doesn't look right. Please check it.",
-    invalid_postcode: "Postcode area should look like LS6, or leave it blank.",
-    rate_limited: "Too many tries. Please wait a minute and try again.",
-    waitlist_not_open: "The waitlist is opening shortly. Please check back soon."
-  };
-  f.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    em.removeAttribute("aria-invalid"); pc.removeAttribute("aria-invalid");
-    if (!RE.test(em.value.trim())) { em.setAttribute("aria-invalid", "true"); say(MSG.invalid_email, "err"); em.focus(); return; }
-    sb.disabled = true; sb.textContent = "Joining…"; say("");
-    fetch("/api/waitlist", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email: em.value.trim(), postcode: pc.value.trim(), website: document.getElementById("wlWeb").value }) })
-      .then(function (r) { return r.json().catch(function () { return { ok: false, error: r.status === 503 ? "waitlist_not_open" : "server" }; }); })
-      .then(function (d) {
-        if (d.ok) {
-          say(d.already ? "You're already on the list. We'll be in touch about the beta." : "You're on the list! We'll email you when the beta opens.", "ok");
-          f.reset();
-        } else {
-          if (d.error === "invalid_email") em.setAttribute("aria-invalid", "true");
-          if (d.error === "invalid_postcode") pc.setAttribute("aria-invalid", "true");
-          say(MSG[d.error] || "Something went wrong. Please try again.", "err");
-        }
-      })
-      .catch(function () { say("Couldn't reach Pennyfar. Check your connection and try again.", "err"); })
-      .then(function () { sb.disabled = false; sb.textContent = "Join the waitlist"; });
-  });
 })();
 </script>
+<script>window.addEventListener("load", function () { if (window.PFxmas) PFxmas.auto(); });</script>
 </body></html>
