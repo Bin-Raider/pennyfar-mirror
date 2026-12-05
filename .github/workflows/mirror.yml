@@ -1,6 +1,7 @@
 # Standby static copy of https://pennyfar.co.uk on GitHub Pages (https://bin-raider.github.io/pennyfar-mirror/), refreshed nightly.
 # Lives in the PUBLIC repo Bin-Raider/pennyfar-mirror (public repos run standard runners free). Replaces the mirror half of the old
 # Hark nightly backup. Source copy: work/autonomy/github/mirror/mirror.yml in the Hark sandbox.
+# Floors 60 URLs / 60 pages (were 100 until 05/12/2026: v0.40 noindexed thin pages and the sitemap fell to 94 URLs).
 name: mirror
 on:
   schedule:
@@ -27,11 +28,11 @@ jobs:
           mkdir -p /tmp/crawl && cd /tmp/crawl
           curl -sf https://pennyfar.co.uk/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' > urls.txt
           echo https://pennyfar.co.uk/ >> urls.txt; echo https://pennyfar.co.uk/app/ >> urls.txt
-          n=$(wc -l < urls.txt); echo "urls: $n"; [ "$n" -ge 100 ] || { echo "sitemap looks wrong ($n urls): keeping yesterday's copy"; exit 1; }
+          n=$(wc -l < urls.txt); echo "urls: $n"; [ "$n" -ge 60 ] || { echo "sitemap looks wrong ($n urls): keeping yesterday's copy"; exit 1; }
           wget -q -x -nH -p -E -k --restrict-file-names=windows -e robots=off -i urls.txt || true
           rm -f urls.txt
           pages=$(find . -name '*.html' | wc -l); echo "pages: $pages"
-          [ "$pages" -ge 100 ] && [ -f index.html ] && [ -f app/index.html ] || { echo "crawl incomplete ($pages pages): keeping yesterday's copy"; exit 1; }
+          [ "$pages" -ge 60 ] && [ -f index.html ] && [ -f app/index.html ] || { echo "crawl incomplete ($pages pages): keeping yesterday's copy"; exit 1; }
       - name: Replace the copy (keeps .github)
         run: |
           rsync -a --delete --exclude .git --exclude .github /tmp/crawl/ ./
