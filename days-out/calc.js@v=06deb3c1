@@ -26,7 +26,7 @@ return best && best.w;
 }
 var ROADF = 1.25, roadMemo = {};
 function roadTrip(a, b, depth, skip) {
-var key = depth ? "" : a[0].toFixed(3) + "," + a[1].toFixed(3) + ">" + b[0].toFixed(3) + "," + b[1].toFixed(3);
+var key = depth ? "" : a[0] + "," + a[1] + ">" + b[0] + "," + b[1];
 if (key && roadMemo[key]) return roadMemo[key];
 var crow = miles(a, b), w = (depth || 0) < 4 ? waterCut(a, b, skip) : null, out;
 if (!w) out = { mi: crow * ROADF, via: [], crow: crow };
