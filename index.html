@@ -222,6 +222,18 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal.in{opacity:1;transform:none}
 
+.hero-copy{min-width:0}
+.lp-start{width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px 10px;margin:0 0 var(--s3);max-width:460px}
+.lp-q{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:800 19px/1.25 var(--head);letter-spacing:-.01em;color:var(--navy)}
+.lp-num{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#FBEBDD;color:var(--copper-ink);font-size:15px}
+.lp-geo{width:100%;min-height:48px}
+.lp-or{margin:4px 0;text-align:center;font-size:14px;line-height:1.4;color:var(--muted)}
+.lp-pc{display:flex;gap:8px}
+.lp-in{flex:1;width:100%;min-width:0;min-height:48px;padding:0 14px;border:1.5px solid var(--border);border-radius:12px;font:16px/1.2 var(--body);color:var(--navy);background:#fff}
+.lp-in:focus{outline:3px solid var(--navy);outline-offset:1px}
+.lp-find{flex:none;padding:0 18px}
+.lp-msg{margin:6px 0 0;min-height:0;font-size:14px;line-height:1.4;color:var(--muted)}.lp-msg:empty{display:none}
+@media (max-width:759px){ .hero{padding-top:14px} .hero .badge{margin-bottom:10px} .hero .tagline{margin-bottom:4px} .hero h1{margin-bottom:12px} }
 @media (min-width:600px){
   .steps{grid-template-columns:repeat(3,1fr)}
   .form{grid-template-columns:3fr 2fr}
@@ -427,14 +439,24 @@ html.pf-xmas { background-color: var(--bg); }
       <p class="badge"><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Free to use · days out on a budget</p>
       <p class="tagline">Let’s do a Pennyfar thing.</p>
       <h1 id="h1">What shall we do <span class="accent">today</span>?</h1>
-      <p class="lede">Leave now, home when you like, from anywhere in the UK. Add where you're starting from, who's coming and what you'd like to spend, and Pennyfar shows where you can go, with travel and entry tickets in one number and ideas that suit today's weather.</p>
+      <form class="lp-start" id="lpStart" action="app/index.html" method="get" aria-labelledby="lpStartH" novalidate>
+        <input type="hidden" name="today" value="1">
+        <h2 class="lp-q" id="lpStartH"><span class="lp-num" aria-hidden="true">1</span>Where are you starting from?</h2>
+        <button class="btn btn-primary lp-geo" type="button" id="lpGeo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Use my location</button>
+        <p class="lp-or">or</p>
+        <div class="lp-pc">
+          <label for="lpPc" class="sr">Your postcode or town</label>
+          <input class="lp-in" id="lpPc" autocomplete="postal-code" placeholder="Postcode or town" enterkeyhint="go" maxlength="60">
+          <button class="btn btn-ghost lp-find" type="submit">Find</button>
+        </div>
+        <p class="lp-msg" id="lpMsg" role="status" aria-live="polite"></p>
+      </form>
       <div class="ctas">
         <a class="btn btn-primary" href="https://pennyfar.co.uk/app/?today=1">Show me days out <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="lp-alt" href="https://pennyfar.co.uk/app/?today=0">or pick another day</a>
       </div>
       <ul class="reassure">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Anywhere in the UK</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free to use</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>No sign-up</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Entry tickets included</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Rain or shine ideas</li>
@@ -469,7 +491,7 @@ html.pf-xmas { background-color: var(--bg); }
           </svg>
         </div>
         <a class="demo-link" id="demoLink" href="https://pennyfar.co.uk/app/?from=55.86,-4.25&amp;at=Glasgow&amp;c=s&amp;a=2&amp;b=50&amp;r=1&amp;today=0&amp;go=1">See every £50 trip in the app →</a>
-        <p class="fine">Example estimates from three UK cities for 2 adults. Not live fares. Works from any UK postcode, for any group.</p>
+        <p class="fine">Example estimates. Not live fares.</p>
       </div>
     </div>
   </div>
@@ -482,9 +504,9 @@ html.pf-xmas { background-color: var(--bg); }
     <h2 id="howH">Five quick questions, then ideas for your day.</h2>
   </div>
   <ol class="steps">
-    <li class="card reveal"><span class="step-n" aria-hidden="true">1</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><h3>Where from, when, and who's coming?</h3><p>Use your location or a postcode, pick today or another day, say who's coming (with ages for anyone under 16) and add a Railcard if you have one.</p></li>
-    <li class="card reveal"><span class="step-n" aria-hidden="true">2</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-wallet"/></svg></span><h3>What's in the kitty, and how are you travelling?</h3><p>Pick one budget for the whole group, then return or one-way and the ways you'd travel. Going today? We'll make sure you're home by the time you choose.</p></li>
-    <li class="card reveal"><span class="step-n" aria-hidden="true">3</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-map"/></svg></span><h3>Go!</h3><p>Every place in budget with travel and entry tickets added up, what suits today's weather, and what's left over for ice cream.</p></li>
+    <li class="card reveal"><span class="step-n" aria-hidden="true">1</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><h3>Where from, when, and who's coming?</h3></li>
+    <li class="card reveal"><span class="step-n" aria-hidden="true">2</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-wallet"/></svg></span><h3>What's in the kitty, and how are you travelling?</h3><p>One budget for the whole group.</p></li>
+    <li class="card reveal"><span class="step-n" aria-hidden="true">3</span><span class="step-ico" aria-hidden="true"><svg><use href="#i-map"/></svg></span><h3>Go!</h3><p>Every place in budget with travel and entry tickets added up.</p></li>
   </ol>
   <div class="card modes-wrap reveal">
     <p class="modes-label" id="modesL">Compares every way to travel</p>
@@ -507,7 +529,6 @@ html.pf-xmas { background-color: var(--bg); }
       <p class="eyebrow">Why a penny-farthing?</p>
       <h2 id="aboutH" class="quote">Same money. Further away.</h2>
       <p class="tagline" style="font-size:20px">Make your pennies go far.</p>
-      <p>The penny-farthing's big front wheel covered more ground with every turn of the pedal. Pennyfar does the same for your budget. It's built for anyone in the UK, to answer the question we all ask on a free Saturday morning: "what shall we do today, and what will it cost?"</p>
     </div>
   </div>
 </section>
@@ -517,7 +538,7 @@ html.pf-xmas { background-color: var(--bg); }
     <p class="eyebrow">Ideas</p>
     <h2 id="ideasH">Days out for the time of year</h2>
   </div>
-  <p><a href="days-out/christmas-holidays/index.html">Christmas holidays</a> (indoor ideas, free museums and festive train dates) · <a href="days-out/february-half-term-2027/index.html">February half-term 2027</a> · <a href="days-out/rainy-day/index.html">Rainy-day days out</a> · <a href="days-out/index.html#towns">Days out by train from 40+ towns and cities</a></p>
+  <p><a href="days-out/christmas-holidays/index.html">Christmas holidays</a> · <a href="days-out/february-half-term-2027/index.html">February half-term 2027</a> · <a href="days-out/rainy-day/index.html">Rainy-day days out</a> · <a href="days-out/index.html#towns">Days out by town</a></p>
 </section>
 
 <section class="block" id="faq" aria-labelledby="faqH">
@@ -530,7 +551,7 @@ html.pf-xmas { background-color: var(--bg); }
     <details><summary>Does it include entry tickets?</summary><p>Yes, for ticketed attractions: there's no point travelling all the way to Legoland without tickets. Each result shows "Travel + Entry = total for your group", using the cheapest mix of tickets for whoever's coming (group tickets too, when under-16s are with you). English Heritage and National Trust members get into Stonehenge free; we don't assume membership, so take that off if it's you. Towns, cities and the seaside are free to visit.</p></details>
     <details><summary>How does the weather work?</summary><p>We check the forecast for every destination for today and tomorrow (<a href="https://www.metoffice.gov.uk/" rel="noopener">Powered by Met Office data</a>; if a Met Office forecast is unavailable, weather data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a>). When rain is likely at most of the places you can reach, places with plenty to do indoors, such as cities with museums, come first, and you can tap Show outdoor.</p></details>
     <details><summary>Can it send me ideas?</summary><p>If you'd like. In the app, tap "Turn on daily ideas" for one weather-aware idea at about 8am and a Friday-evening nudge for the weekend. It only asks for notification permission after you tap, works on Android and on iPhone when installed to the Home Screen, and you can stop it any time.</p></details>
-    <details><summary>Where does it work?</summary><p>Anywhere in the UK. Use your location or type a postcode or town, and Pennyfar finds your nearest station and 716 days out across England, Scotland, Wales and Northern Ireland, from cities with free museums to seaside towns and big attractions. Northern Ireland trips stay in Northern Ireland unless you fly.</p></details>
+    <details><summary>Where does it work?</summary><p>Anywhere in the UK. Use your location or type a postcode or town, and Pennyfar finds your nearest station and 726 days out across England, Scotland, Wales and Northern Ireland, from cities with free museums to seaside towns and big attractions. Northern Ireland trips stay in Northern Ireland unless you fly.</p></details>
     <details><summary>Is there an app?</summary><p>Yes. <a href="app/index.html">Open Pennyfar</a> on your phone and tap <strong>Install app</strong> (Android and Chrome), or Share, then Add to Home Screen (iPhone). It opens full screen and keeps working with saved fares when you lose signal.</p></details>
     <details><summary>Does it cost anything?</summary><p>No. Pennyfar is free to use and needs no sign-up.</p></details>
     <details><summary>How is Pennyfar funded?</summary><p>Through affiliate links. When you click through to a partner to book a stay or something to do, we may earn a small commission at no extra cost to you. It never changes the order of results.</p></details>
@@ -542,7 +563,7 @@ html.pf-xmas { background-color: var(--bg); }
   <div class="card news-card">
     <p class="eyebrow">Newsletter</p>
     <h2 id="newsH">Day out ideas by email</h2>
-    <p>Ideas for days out and ways to make your pennies go further, from Pennyfar, now and then. It's free and you can unsubscribe any time.</p>
+    <p>It's free and you can unsubscribe any time.</p>
     <p><a class="btn btn-primary" href="https://pennyfar.substack.com" target="_blank" rel="noopener">Sign up on Substack<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>
     <p class="fine">You sign up on Substack's own page, under their privacy policy. This page loads nothing from Substack.</p>
   </div>
@@ -615,6 +636,24 @@ html.pf-xmas { background-color: var(--bg); }
     for (var r2 = 0; r2 < rev.length; r2++) rev[r2].classList.add("in");
   }
 
+})();
+</script>
+<script>
+/* v0.62.1 (Matt 09/12/2026 21:50) Step 1 on the home page: the start is handed to the app in this tab's sessionStorage "pf-start" (never in a link,
+   never sent to Pennyfar); the app looks it up exactly as its own Step 1 does. Without JavaScript the form just opens the app. */
+(function () {
+  var f = document.getElementById("lpStart"); if (!f) return;
+  var pc = document.getElementById("lpPc"), m = document.getElementById("lpMsg");
+  function go(o) { try { sessionStorage.setItem("pf-start", JSON.stringify(o)); } catch (e) {} location.href = "/app/?today=1"; }
+  function ask(t) { m.textContent = t; pc.focus(); }
+  document.getElementById("lpGeo").addEventListener("click", function () {
+    if (!navigator.geolocation) { ask("Your browser can't share location here. No problem, just pop in your postcode."); return; }
+    m.textContent = "Finding you…";
+    try { navigator.geolocation.getCurrentPosition(function (p) { go({ ll: [p.coords.latitude, p.coords.longitude] }); },
+      function () { ask("We couldn't get your location, and that's fine. Pop in your postcode instead."); }, { timeout: 10000, maximumAge: 600000 }); }
+    catch (e) { ask("We couldn't get your location, and that's fine. Pop in your postcode instead."); }
+  });
+  f.addEventListener("submit", function (e) { e.preventDefault(); var v = pc.value.trim(); if (!v) { ask("Please enter a postcode or a town."); return; } go({ pc: v.slice(0, 60) }); });
 })();
 </script>
 <script>window.addEventListener("load", function () { if (window.PFxmas) PFxmas.auto(); });</script>
