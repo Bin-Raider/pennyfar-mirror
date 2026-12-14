@@ -57,7 +57,7 @@ if(!r.same)return r;var st=r.station;
 if(dest.rail&&st){var real=null;if(od&&dest.crs){Object.keys(od).forEach(function(key){var p=key.split(">");if(p[1]!==dest.crs||real)return;var os=null;(stations||[]).some(function(s){if(s[3]===p[0]){os=s;return true}});if(!os)return;var d=mi(o,[os[1],os[2]]);if(d>10||mi([os[1],os[2]],dest.ll)-mi(o,dest.ll)>4)return;var pk=pick(od[key].fares,fam.a,fam.k);if(pk)real={from:os[0],d:d,fare:pk.tot,adult:pk.adult,ticket:pk.ticket,date:od[key].date}})}
  if(real){var f1=fm(real.d,fam),os2=null;(stations||[]).some(function(s){if(s[0]===real.from){os2=s;return true}});r.train={real:true,from:real.from,fare:real.fare,first:f1.cost,how:f1.how,total:real.fare+f1.cost,ticket:real.ticket,date:real.date,mins:ride(eff(os2?[os2[1],os2[2]]:st.ll,dest.ll),dest.k||1,os2?os2[4]:st.size,dest.dc)+5+f1.mins}}
  else{var rm=eff(st.ll,dest.ll)*1.2;if(rm>=3){var set=mi(st.ll,NBY)<=B.tvMi?"tv":"uk",ad=band(set,"opr",rm,set==="uk"?lonL(st.ll,dest.ll):0),fare=ad*fam.a+ad/2*fam.k,f2=fm(st.d,fam);r.train={real:false,from:st.name,fare:fare,first:f2.cost,how:f2.how,total:fare+f2.cost,adult:ad,mins:ride(eff(st.ll,dest.ll),dest.k||1,st.size,dest.dc)+5+f2.mins}}}}
-if(dest.coach){var single=Math.max(6,3+0.08*r.roadMi),ar=single*1.8;r.coach={total:ar*fam.a+ar*2/3*fam.k,mins:r.roadMi/40*60+35}}
+if(dest.coach&&mi(o,NBY)>10){var single=Math.max(8,4+0.15*r.roadMi),ar=single*2;r.coach={total:ar*fam.a+ar*2/3*fam.k,mins:r.roadMi/40*60+35}}/* v0.63.4 M1: same as the app's COACH (no coach within 10 mi of Newbury; 2 singles) */
 return r}
 var PC_FULL=/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i,PC_OUT=/^[A-Z]{1,2}\d[A-Z\d]?$/i;
 function J(u){return fetch(u).then(function(r){return r.ok?r.json():null})}
@@ -72,8 +72,8 @@ function stations(){return ST?Promise.resolve(ST):J("/api/stations").then(functi
 function od(){return OD?Promise.resolve(OD):J("/api/rail-od").then(function(j){OD=(j&&j.pairs)||{};return OD})}
 function cc(c){return{England:"e",Scotland:"s",Wales:"w","Northern Ireland":"n"}[c]||""}
 // cycling estimate, same rule as the app's PF.bike(): road mi = crow-flies x 1.25, 12 mph, "penny-farthing" over 60 road mi
-function bike(c){var m=c*1.25,mins=m/12*60,n=Math.max(1,Math.round(m)),ms=n===1?" mile":" miles";if(m>60){var hr=Math.round(mins/60);return{text:n+ms+" \u00b7 about "+hr+" hours on a penny-farthing",aria:"Cycling estimate: about "+n+" road"+ms+", roughly "+hr+" hours on a penny-farthing at 12 miles an hour"}}
-var q=Math.max(5,Math.round(mins/5)*5),h=Math.floor(q/60),r=q%60;return{text:n+ms+" \u00b7 about "+(h?h+"h"+(r?"\u00a0"+r+"\u00a0min":""):r+"\u00a0min")+" by bike",aria:"Cycling estimate: about "+n+" road"+ms+", roughly "+[h?h+(h===1?" hour":" hours"):"",r?r+" minutes":""].filter(Boolean).join(" ")+" at a relaxed pace of 12 miles an hour"}}
+function bike(c){var m=c*1.25,mins=m/12*60,n=Math.max(1,Math.round(m)),ms=n===1?" mile":" miles";if(m>60){var hr=Math.round(mins/60);return{text:n+"\u00a0mi \u00b7 about "+hr+"\u00a0h on a penny-farthing",aria:"Cycling estimate: about "+n+" road"+ms+", roughly "+hr+" hours on a penny-farthing at 12 miles an hour"}}
+var q=Math.max(5,Math.round(mins/5)*5),h=Math.floor(q/60),r=q%60;return{text:n+"\u00a0mi \u00b7 about "+(h?h+"h"+(r?"\u00a0"+r+"\u00a0min":""):r+"\u00a0min")+" by bike",aria:"Cycling estimate: about "+n+" road"+ms+", roughly "+[h?h+(h===1?" hour":" hours"):"",r?r+" minutes":""].filter(Boolean).join(" ")+" at a relaxed pace of 12 miles an hour"}}
 // Google Maps cycling directions (keyless universal URL), same as the app's PF.bikeUrl()
 function llq(p){return(+p[0]).toFixed(5).replace(/\.?0+$/,"")+","+(+p[1]).toFixed(5).replace(/\.?0+$/,"")}
 function bikeUrl(a,b){return"https://www.google.com/maps/dir/?api=1&origin="+llq(a)+"&destination="+llq(b)+"&travelmode=bicycling"}
