@@ -68,8 +68,8 @@ return p1.then(function(r){if(r||!PC_OUT.test(oc))return r;return J("https://api
 .then(function(r){if(r)return r;return J("https://api.postcodes.io/places?limit=10&q="+encodeURIComponent(s)).then(function(j){var rs=((j&&j.result)||[]).filter(function(x){return x.latitude!=null}),rk={City:0,Town:1,"Other Settlement":2,Village:3},lo=s.toLowerCase();
 rs.sort(function(a,b){return(((a.name_1||"").toLowerCase()===lo)?0:1)-(((b.name_1||"").toLowerCase()===lo)?0:1)||((rk[a.local_type]!=null?rk[a.local_type]:9)-(rk[b.local_type]!=null?rk[b.local_type]:9))});
 var x=rs[0];return x?{ll:[x.latitude,x.longitude],name:x.name_1+(x.county_unitary&&x.county_unitary!==x.name_1?", "+x.county_unitary:""),country:x.country||""}:null})})}
-function stations(){return ST?Promise.resolve(ST):J("/api/stations").then(function(j){ST=(j&&j.list)||[];return ST})}
-function od(){return OD?Promise.resolve(OD):J("/api/rail-od").then(function(j){OD=(j&&j.pairs)||{};return OD})}
+function stations(){return ST?Promise.resolve(ST):J("/api/stations").then(function(j){var l=(j&&j.list)||[];if(l.length)ST=l;return l})}
+function od(){return OD?Promise.resolve(OD):J("/api/rail-od").then(function(j){var o=(j&&j.pairs)||{};if(Object.keys(o).length)OD=o;return o})}
 function cc(c){return{England:"e",Scotland:"s",Wales:"w","Northern Ireland":"n"}[c]||""}
 // cycling estimate, same rule as the app's PF.bike(): road mi = crow-flies x 1.25, 12 mph, "penny-farthing" over 60 road mi
 function bike(c){var m=c*1.25,mins=m/12*60,n=Math.max(1,Math.round(m)),ms=n===1?" mile":" miles";if(m>60){var hr=Math.round(mins/60);return{text:n+"\u00a0mi \u00b7 about "+hr+"\u00a0h on a penny-farthing",aria:"Cycling estimate: about "+n+" road"+ms+", roughly "+hr+" hours on a penny-farthing at 12 miles an hour"}}
