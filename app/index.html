@@ -490,6 +490,21 @@
       .x-bike-note { margin-top: 6px; }
       .x-cut { margin-top: 12px; }
       .x-cut .x-lines li span { text-align: left; }
+      /* v0.65.3 (Matt 16/12/2026): Step 2 shows 20 places, then Show 20 more; the over-budget list is one closed line */
+      .x-lmore { display: flex; width: 100%; min-height: 44px; justify-content: center; align-items: center; margin: 12px 0 0; font-weight: 700; }
+      .x-lmore[hidden] { display: none; }
+      details.x-cut { padding: 0; }
+      details.x-cut > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; cursor: pointer; list-style: none;
+        font: 700 14px/1.3 var(--head); color: var(--ink); }
+      details.x-cut > summary::-webkit-details-marker { display: none; }
+      details.x-cut > summary::after { content: ""; flex: none; margin-left: auto; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0;
+        transform: rotate(45deg); transition: transform var(--dur-quick); }
+      details.x-cut[open] > summary::after { transform: rotate(-135deg); }
+      .x-cutl { list-style: none; margin: 0; padding: 0 16px 8px; font-size: 14px; }
+      .x-cutl li { display: flex; align-items: baseline; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); min-width: 0; }
+      .x-cutl b { flex: 1 1 auto; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+      .x-cutl .x-cut-t { flex: none; white-space: nowrap; }
+      .x-cutl .x-cut-o { flex: none; white-space: nowrap; color: var(--muted); font-size: 13px; }
       .x-left { display: inline-flex; align-items: center; font: 700 13px/1.3 var(--head); color: var(--green-ink); background: var(--green-soft); border-radius: var(--r-pill); padding: 5px 10px; }
       .x-pill--more { margin-left: auto; background: none; border: 0; color: var(--copper-ink); padding: 4px 0; }
       .x-chev { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-quick); }
@@ -577,6 +592,11 @@
       /* sheets + toast */
       .x-sheet { position: fixed; inset: 0; z-index: 10; background: rgba(15,21,34,.45); display: flex; align-items: flex-end; justify-content: center; animation: x-fade-in .2s both; }
       .x-sheet[hidden] { display: none; }
+      /* v0.65.2 sheets: the page behind holds still (scroll lock), no scroll chaining or touch scroll through the backdrop */
+      html.x-lock { overflow: hidden; } html.x-lock body { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden; }
+      .x-sheet { overscroll-behavior: contain; touch-action: none; } .x-sheet > div { overscroll-behavior: contain; touch-action: pan-y; }
+      .x-map-top { display: flex; justify-content: flex-end; margin: 0 0 8px; } .x-map-top[hidden], .x-map-top:has(> [hidden]:only-child) { display: none; }
+      .x-map-top .x-btn { min-height: 44px; }
       @keyframes x-fade-in { from { opacity: 0; } }
       .x-sheet > div { background: var(--card); color: var(--ink); width: 100%; max-width: 520px; border-radius: 24px 24px 0 0; box-shadow: var(--shadow-lg);
         padding: 28px 24px max(24px, env(safe-area-inset-bottom)); max-height: 85vh; overflow-y: auto; animation: x-up .26s var(--ease-out) both; }
@@ -980,9 +1000,9 @@
       .x-toast-undo { margin-left: 10px; min-height: var(--tap); padding: 0 12px; border-radius: var(--r-pill); border: 1px solid currentColor; background: none; color: inherit; font: 700 14px var(--head); cursor: pointer; }
       .x-hello { margin: 14px 0 18px; }
       @media (max-width: 420px) { .x-hello h1 { font-size: 26px; } .x-hello p { font-size: 15px; } }
-      /* phones: the list comes straight after our pick; the map follows it */
+      /* phones (v0.65.2, Matt 16/12/2026): the map and Surprise me come first, right after the chip row; the list follows */
       @media (max-width: 959px) {
-        .x-rgrid > #mapCard { order: 1; }
+        .x-rgrid > #mapCard { order: 0; margin: 0 0 12px; }
         .x-rgrid > #resCredits, .x-rgrid > #pushCard, .x-rgrid > #noteRow { order: 2; }
         .x-map #map { height: 300px; }
       }
@@ -1601,6 +1621,8 @@
       .x-fs-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
       .x-fs-head h2 { margin: 0; }
       .x-fs-head .x-share-x { position: static; width: auto; flex: none; min-height: 44px; }
+      .x-fsheet .x-fs-head { position: sticky; top: -18px; z-index: 2; background: var(--card); padding: 4px 0; } /* v0.65.2: the X stays in view */
+      .x-fs-x { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; flex: none; font-size: 20px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
       .x-fs-sec { border-top: 1px solid var(--line); padding: 12px 0 4px; }
       .x-fs-sec h3, .x-fsheet .x-moods-h { font: 800 15px/1.2 var(--head); margin: 0 0 8px; }
       .x-fsheet .x-moods { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
@@ -2046,11 +2068,11 @@ html.pf-xmas { background-color: var(--bg); }
           <div class="x-arow" id="activeRow" role="group" aria-label="Filters on"></div>
           <button class="x-btn x-btn--sm x-caredit" type="button" id="carEdit" hidden><span aria-hidden="true">🚗</span> <span></span> <span aria-hidden="true">✎</span></button>
           <div class="x-rgrid">
+            <div class="x-card x-map" id="mapCard" hidden><div class="x-map-top"><button class="x-btn x-btn--sm" type="button" id="surpriseMap" hidden>🎲 Surprise me</button></div><div id="map" role="region" aria-label="Map of destinations from your start point"><div class="x-map-load x-skel"><span>Loading map…</span></div></div></div><!-- v0.65.2: map first (Matt 16/12/2026) -->
             <p class="x-destnote" id="destNote" role="status" hidden></p>
             <p class="x-destnote x-wxbanner" id="wxBanner" role="status" hidden></p>
             <div id="headline"></div>
 <div id="list"></div>
-            <div class="x-card x-map" id="mapCard" hidden><div id="map" role="region" aria-label="Map of destinations from your start point"><div class="x-map-load x-skel"><span>Loading map…</span></div></div></div>
             <aside class="x-card x-offers" id="offerStrip" aria-label="Offers ending soon" hidden></aside>
             <aside class="x-card x-offers x-mp" id="mostPlanned" aria-labelledby="mpH" hidden></aside><!-- v0.30 Most planned this month -->
             <aside class="x-card x-offers x-solo" id="soloCard" aria-labelledby="soloH" hidden></aside><!-- v0.39 Going solo -->
@@ -2133,7 +2155,7 @@ html.pf-xmas { background-color: var(--bg); }
             <li><b>CO₂ estimates</b><a href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025" target="_blank" rel="noopener">UK government GHG conversion factors 2025</a> (DESNZ); contains public sector information licensed under the Open Government Licence v3.0</li>
             <li><b>Prices</b>Entry, parking and membership prices are the official sites' "from" prices, checked regularly; café lunch and other prices are estimates.</li>
           </ul></details>
-          <p class="x-foot-ver">Pilot v0.65.1 · © 2026 Worthwhile Labs</p>
+          <p class="x-foot-ver">Pilot v0.65.4 · © 2026 Worthwhile Labs</p>
         </footer>
       </main>
 
@@ -2147,14 +2169,15 @@ html.pf-xmas { background-color: var(--bg); }
 
     <!-- v0.64 one picker from the search bar: the date chip changes only the date, the home chip only the home time -->
     <div class="x-sheet x-fsheet" id="qwSheet" hidden role="dialog" aria-modal="true" aria-labelledby="qwH"><div>
-      <div class="x-fs-head"><h2 id="qwH">Change date</h2><button class="x-btn x-btn--sm x-share-x" type="button" data-close>Close</button></div>
+      <div class="x-fs-head"><h2 id="qwH">Change date</h2><button class="x-btn x-fs-x" type="button" data-close aria-label="Close"><span aria-hidden="true">✕</span></button></div>
       <label class="x-qw" id="qwDateL">Date<input class="x-input" type="date" id="qwDate"></label>
       <label class="x-qw" id="qwBedL">Back home by<select class="x-input" id="qwBed"></select></label>
       <p class="x-small">Only this changes. Your start, group, budget and filters stay as they are.</p>
+      <div class="x-fs-foot"><button class="x-btn x-btn--fill" type="button" data-close>Done</button></div>
     </div></div>
     <!-- v0.63.3 Sort and Filters sheets -->
     <div class="x-sheet x-fsheet" id="sortSheet" hidden role="dialog" aria-modal="true" aria-labelledby="moodH"><div>
-      <div class="x-fs-head"><h2 id="moodH">Sort by</h2><button class="x-btn x-btn--sm x-share-x" type="button" data-close>Close</button></div>
+      <div class="x-fs-head"><h2 id="moodH">Sort by</h2><button class="x-btn x-fs-x" type="button" data-close aria-label="Close"><span aria-hidden="true">✕</span></button></div>
       <section class="x-moods" id="moods" aria-labelledby="moodH"><div class="x-moodrow x-sortlist" id="sorts" role="group" aria-labelledby="moodH" aria-describedby="moodSay"><button type="button" class="x-mood" data-sort="best" aria-pressed="true" aria-label="Penny’s pick: Best all round for your lot" title="Best all round for your lot"><span class="x-mood-i" aria-hidden="true">⭐</span><span class="x-mood-n">Penny’s pick</span><span class="x-mood-h">Best all round for your lot</span></button>
                 <button type="button" class="x-mood" data-sort="xmas" aria-pressed="false" aria-label="Christmas: Markets, lights and festive days" title="Markets, lights and festive days" hidden><span class="x-mood-i" aria-hidden="true">🎄</span><span class="x-mood-n">Christmas</span><span class="x-mood-h">Markets, lights and festive days</span></button>
                 <button type="button" class="x-mood" data-sort="far" aria-pressed="false" aria-label="Big adventure: As far as your budget goes" title="As far as your budget goes"><span class="x-mood-i" aria-hidden="true">🚀</span><span class="x-mood-n">Big adventure</span><span class="x-mood-h">As far as your budget goes</span></button>
@@ -2162,9 +2185,10 @@ html.pf-xmas { background-color: var(--bg); }
                 <button type="button" class="x-mood" data-sort="fast" aria-pressed="false" aria-label="Quick escape: Least time travelling" title="Least time travelling"><span class="x-mood-i" aria-hidden="true">⚡</span><span class="x-mood-n">Quick escape</span><span class="x-mood-h">Least time travelling</span></button>
                 <button type="button" class="x-mood" data-sort="wx" aria-pressed="false" aria-label="Chase the sun: Where it’s driest today" title="Where it’s driest today"><span class="x-mood-i" aria-hidden="true">☀️</span><span class="x-mood-n">Chase the sun</span><span class="x-mood-h">Where it’s driest today</span></button></div>
       <p class="x-say" id="moodSay" aria-live="polite" hidden><svg class="x-say-m" viewBox="0 0 512 441" aria-hidden="true"><use href="#pf-mark" /></svg><span>Penny says: <span id="bubble">Hold tight, we're off!</span></span></p></section>
+      <div class="x-fs-foot"><button class="x-btn x-btn--fill" type="button" data-close>Done</button></div>
     </div></div>
     <div class="x-sheet x-fsheet" id="fSheet" hidden role="dialog" aria-modal="true" aria-labelledby="fSheetH"><div>
-      <div class="x-fs-head"><h2 id="fSheetH">Filters</h2><button class="x-btn x-btn--sm x-share-x" type="button" data-close>Close</button></div>
+      <div class="x-fs-head"><h2 id="fSheetH">Filters</h2><button class="x-btn x-fs-x" type="button" data-close aria-label="Close"><span aria-hidden="true">✕</span></button></div>
       <section class="x-fs-sec" aria-labelledby="fsShowH"><h3 id="fsShowH">Show</h3><div class="x-tools" id="tools"><div class="x-chips x-filter" id="filters" role="group" aria-labelledby="fsShowH"></div></div></section>
       <section class="x-fs-sec" aria-labelledby="intH"><h3 class="x-moods-h x-ints-h" id="intH">What are you into?</h3><div class="x-moodrow x-introw" id="ints" role="group" aria-labelledby="intH" aria-describedby="intNote"><button type="button" class="x-mood x-int" data-int="animals" aria-pressed="false" aria-label="Animals: Zoos, safari parks, farms, aquariums and wildlife" title="Zoos, safari parks, farms, aquariums and wildlife"><span class="x-mood-i" aria-hidden="true">🐾</span><span class="x-mood-n">Animals</span><span class="x-mood-h">Zoos, safari parks, farms, aquariums and wildlife</span></button>
                 <button type="button" class="x-mood x-int" data-int="science" aria-pressed="false" aria-label="Science &amp; tech: Science centres and museums of science, transport and computing" title="Science centres and museums of science, transport and computing"><span class="x-mood-i" aria-hidden="true">🔬</span><span class="x-mood-n">Science &amp; tech</span><span class="x-mood-h">Science centres and museums of science, transport and computing</span></button>
@@ -2312,7 +2336,7 @@ html.pf-xmas { background-color: var(--bg); }
         <svg class="x-about-mark" viewBox="0 0 512 441" aria-hidden="true"><use href="#pf-mark"/></svg>
         <h2 id="aboutH">About Pennyfar</h2>
         <p class="x-tagline-lead">Let’s do a thing. Make your pennies go far.</p>
-        <p class="x-ab-intro">Pennyfar shows where your budget can take you, with travel and entry added up in one price. Pilot v0.65.1, for anywhere in the UK.</p>
+        <p class="x-ab-intro">Pennyfar shows where your budget can take you, with travel and entry added up in one price. Pilot v0.65.4, for anywhere in the UK.</p>
         <div class="x-tour-again"><p>Your usual group, car, home start and interests</p><button class="x-btn" type="button" id="suEdit">Edit my setup</button></div>
         <div class="x-tour-again" id="tourAgain"><p>New to Pennyfar?</p><button class="x-btn x-btn--fill" type="button" data-tour="start">Show me around again</button></div>
         <details class="x-ab" id="abHow"><summary>How it works</summary><div>
@@ -6718,8 +6742,9 @@ var PF = (function () {
   }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-sback]")) { e.preventDefault(); stageBack(); } });
   // Back/Forward. Same search (only the view differs): switch view without re-running, so Step 4 keeps its sort, filter and scroll.
-  function baseQ(q) { var u = new URLSearchParams(q); ["p", "trip", "go", "done", "of"].forEach(function (k) { u.delete(k); }); return u.toString(); } // v0.29: of= rides with p=
+  function baseQ(q) { var u = new URLSearchParams(q); ["p", "trip", "go", "done", "of"].forEach(function (k) { u.delete(k); }); u.sort(); return u.toString(); } // v0.29: of= rides with p=
   window.addEventListener("popstate", function (e) {
+    if (window.PFsheets && window.PFsheets.pop()) return; // v0.65.2: Back closed a sheet (or stepped over its marker)
     if (S.skipPop) { S.skipPop--; return; } // '‹ Back' already switched the view
     var q = new URLSearchParams(location.search), st = e.state || {}, pn = q.get("p");
     var tp = q.get("trip") === "1" && !!(T.b || T.shared);
@@ -6731,12 +6756,14 @@ var PF = (function () {
       if (q.get("go") === "1") { setView("results"); restoreList(st); return; }
       setView("setup"); return;
     }
+    var had = !!(S.res && S.origin), pre = had ? baseQ(toQuery()) : null; // v0.65.3
     var go = readUrl(); syncControls();
+    var same = had && go && pre === baseQ(toQuery()); // v0.65.3: the URL was only written differently, the search is the same
     if (go) calc();
     if (dn) setView("done");
     else if (tp) setView("trip");
     else if (go && S.sel && itemFor(S.sel)) { S.placeFromList = false; setView("place"); }
-    else setView(go ? "results" : "setup");
+    else { setView(go ? "results" : "setup"); if (same) restoreList(st); } // v0.65.3: Back keeps how many were shown and the scroll
   });
 
   /* ================= results ================= */
@@ -7742,7 +7769,7 @@ var PF = (function () {
     if (!itemFor(name)) return;
     if (M.map) M.map.closePopup();
     if (S.view === "results") {
-      try { history.replaceState(Object.assign({}, history.state || {}, { y: window.scrollY || window.pageYOffset || 0, card: name }), "", location.pathname + location.search); } catch (e) {}
+      try { history.replaceState(Object.assign({}, history.state || {}, { y: window.scrollY || window.pageYOffset || 0, card: name, n: S.shown || LIST_STEP }), "", location.pathname + location.search); } catch (e) {}
       S.placeFromList = true;
     } else S.placeFromList = false;
     if (S.sel !== name) S.pstep = 1; // v0.36: a new place starts at Step 1
@@ -7753,8 +7780,17 @@ var PF = (function () {
     if ((S.placeFromList || (history.state && history.state.pf)) && history.length > 1) { history.back(); return; }
     S.sel = null; setView("results", true); restoreList({ card: n });
   }
+  // v0.65.3 list length (see renderList): LIST_STEP more per tap; showUpTo(name) extends the list so a place's card is rendered
+  var LIST_STEP = 20, LIST_N = 0;
+  function showUpTo(name) {
+    var ix = (S.items || []).findIndex(function (it) { return it.x.dest.name === name; });
+    if (ix < 0 || ix < (S.shown || LIST_STEP)) return false;
+    S.shown = Math.ceil((ix + 1) / LIST_STEP) * LIST_STEP; renderList(); return true;
+  }
   function restoreList(st) {
     st = st || {};
+    if (+st.n > (S.shown || LIST_STEP) && S.res && S.items) { S.shown = +st.n; renderList(); } // v0.65.3: Back keeps how many were shown
+    else if (st.card && S.res && S.items) showUpTo(st.card);
     if (+st.y > 0) window.scrollTo(0, +st.y);
     var nm = st.card, c = nm && document.querySelector('#list [data-card="' + String(nm).replace(/"/g, '\\"') + '"]');
     if (c) c.focus({ preventScroll: true });
@@ -7800,15 +7836,24 @@ var PF = (function () {
     S.items = viewItems();
     var capH = capNote(); // v0.33 nothing within the cap: one line with the next step up
     var cut = S.filter === "all" ? S.res.all.filter(function (x) { return x.entryCut; }) : [];
-    $("list").innerHTML = capH + (S.items.length ? listHtml(S.items) : "") /* v0.62.5 towns */ + (cut.length ? '<div class="x-card x-cut"><h4>Over budget once tickets are added</h4><ul class="x-lines">' +
-      cut.map(function (x) { return "<li><span><b>" + escName(x.dest.name) + "</b> · " + esc(entryLine(x.best, x.entry)) + "</span></li>"; }).join("") +
-      '</ul><p class="x-small">There\'s no point getting there without tickets, so these are left out. "From" entry prices, checked ' + fdate(cut[0].entry.checked) + "; prices vary by date.</p></div>" : "");
+    // v0.65.3 (Matt 16/12/2026): 20 places, then Show 20 more. A new search / sort / filter / chip resets the list to 20.
+    var lk = [S.res._lk || (S.res._lk = ++LIST_N), S.sort, S.filter, (S.ints || []).join(","), S.maxt, S.rainAll ? 1 : 0, S.focus || "", S.items.length].join("|");
+    if (lk !== S.listKey) { S.listKey = lk; S.shown = LIST_STEP; }
+    var shownN = Math.max(LIST_STEP, S.shown || LIST_STEP), rem = S.items.length - shownN;
+    var moreH = rem > 0 ? '<button class="x-btn x-lmore" type="button" id="listMore" data-listmore>Show ' + Math.min(LIST_STEP, rem) + " more</button>" : "";
+    $("list").innerHTML = capH + (S.items.length ? listHtml(S.items.slice(0, shownN)) + moreH : "") /* v0.62.5 towns */ + (cut.length ? '<details class="x-card x-cut" id="cutBox"' + (S.cutOpen ? " open" : "") +
+      "><summary>" + cut.length + " more if you stretch the budget</summary>" +
+      '<ul class="x-cutl" title="Entry from prices, checked ' + esc(fdate(cut[0].entry.checked)) + '">' +
+      cut.map(function (x) { var o = x.best; return "<li><b>" + escName(x.dest.name) + '</b><span class="x-cut-t">' + price(o) + '</span><span class="x-cut-o">' + gbp(Math.ceil(o.total - S.budget)) + " over</span></li>"; }).join("") +
+      "</ul></details>" : "");
+    var cb = $("cutBox"); if (cb) cb.addEventListener("toggle", function () { S.cutOpen = cb.open; });
     renderSummary(); renderOfferStrip(); renderMostPlanned(); renderSolo(); renderQ(); // v0.28, v0.30, v0.39 Going solo, v0.63.3 chip row
     if (keepF) { var kf = $("list").querySelector('[data-card="' + keepF.replace(/"/g, '\\"') + '"]'); if (kf) kf.focus({ preventScroll: true }); }
     $("noteRow").hidden = !S.items.length; $("resCredits").hidden = !S.items.length;
     $("intNote").hidden = !(S.ints.length && S.intNone && S.items.length);
     qa("[data-int]").forEach(function (x) { x.setAttribute("aria-pressed", String(S.ints.indexOf(x.dataset.int) >= 0)); });
     $("surprise").hidden = !S.items.length; // nothing to pick in the empty state
+    if ($("surpriseMap")) $("surpriseMap").hidden = !S.items.length; // v0.65.2 Surprise me on the map card
     var wxShown = S.items.map(function (it) { return wxFor(it.x.dest.name); }).filter(Boolean), wxc = wxCredit(wxShown);
     $("wxAttr").hidden = !wxShown.length; $("wxCredit").hidden = !wxShown.length;
     if (wxShown.length) { $("wxAttrTxt").innerHTML = wxc + ", updated twice a day"; $("wxCredit").innerHTML = "Forecasts: " + wxc; }
@@ -7998,12 +8043,19 @@ var PF = (function () {
   $("activeRow").addEventListener("click", function (e) { var b = e.target.closest("[data-rm]"); if (b) fRemove(b.dataset.rm); });
   $("fMaxt").addEventListener("click", function (e) { var b = e.target.closest("[data-fmaxt]"); if (b) setMaxt(+b.dataset.fmaxt); });
   $("fClear").addEventListener("click", function () { S.filter = "all"; S.ints = []; S.maxt = null; renderMaxt(); fRedraw(); });
+  if ($("surpriseMap")) $("surpriseMap").addEventListener("click", function () { $("surprise").click(); }); // v0.65.2 same pick as the dock button
+  $("list").addEventListener("click", function (e) { // v0.65.3 Show 20 more
+    if (!e.target.closest("[data-listmore]")) return;
+    var was = Math.max(LIST_STEP, S.shown || LIST_STEP); S.shown = was + LIST_STEP; renderList();
+    var nx = S.items[was], c = nx && $("list").querySelector('[data-card="' + nx.x.dest.name.replace(/"/g, '\\"') + '"]');
+    if (c) c.focus({ preventScroll: true });
+  });
   $("surprise").addEventListener("click", function () {
     var pool = S.items.filter(function (it) { return it.x.dest.name !== S.pick; });
     if (!pool.length) pool = S.items;
     if (!pool.length) { toast("Nothing in budget yet. Try a bigger budget."); return; }
     var it = pool[Math.floor(Math.random() * pool.length)], name = it.x.dest.name;
-    S.pick = name; renderList();
+    S.pick = name; if (!showUpTo(name)) renderList(); // v0.65.3: a pick past the first 20 shows enough of the list to reach it
     $("bubble").textContent = "Ooh, " + name + "!";
     toast("Penny picks " + name + ": about " + price(it.o) + ", " + gbp(S.budget - it.o.total) + " left over.");
     if (highlight(name)) scrollTo($("mapCard"), "start");
@@ -9781,6 +9833,47 @@ var PF = (function () {
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") qa(".x-sheet").forEach(function (s) { if (!s.hidden) { s.hidden = true; if (lastFocus) lastFocus.focus(); } });
   });
+  /* v0.65.2 (Matt 16/12/2026): in the Play app (a TWA) Back with no history entry closes the app. Each sheet that opens pushes a
+     {pfSheet: id} marker (same URL); Back (popstate) with a sheet open closes the top one instead of navigating. Closing any other way
+     (X, Done, backdrop, Escape, code) steps back over our markers only when one is still on top, so there is never a double pop.
+     While any sheet is open the page behind is locked (html.x-lock, body fixed at -scrollY, restored on close). */
+  var SHS = { st: [], y: 0, skip: 0, url: "" };
+  function shLock(on) {
+    var de = document.documentElement, bd = document.body, is = de.classList.contains("x-lock");
+    if (on && !is) { SHS.y = window.scrollY || window.pageYOffset || 0; bd.style.top = -SHS.y + "px"; de.classList.add("x-lock"); }
+    else if (!on && is) { de.classList.remove("x-lock"); bd.style.top = ""; try { window.scrollTo(0, SHS.y); } catch (e) {} }
+  }
+  function shHere() { return location.pathname + location.search + location.hash; }
+  function shSync() {
+    qa(".x-sheet").forEach(function (s) {
+      if (!s.hidden && s.id && SHS.st.indexOf(s.id) < 0) {
+        SHS.st.push(s.id);
+        try { history.pushState(Object.assign({}, history.state || {}, { pfSheet: s.id }), "", shHere()); } catch (e) {}
+      }
+    });
+    var gone = SHS.st.filter(function (id) { var s = $(id); return !s || s.hidden; });
+    if (gone.length) {
+      SHS.st = SHS.st.filter(function (id) { return gone.indexOf(id) < 0; });
+      setTimeout(function () { // after the click that closed it has done its own history work
+        var n = 0, hs = history.state;
+        if (hs && hs.pfSheet && gone.indexOf(hs.pfSheet) >= 0 && SHS.st.indexOf(hs.pfSheet) < 0) n = gone.length;
+        if (n) { SHS.skip++; SHS.url = shHere(); try { history.go(-n); } catch (e) { SHS.skip = 0; } }
+      }, 0);
+    }
+    shLock(SHS.st.length > 0);
+  }
+  if (window.MutationObserver) {
+    var shMo = new MutationObserver(shSync);
+    qa(".x-sheet").forEach(function (s) { shMo.observe(s, { attributes: true, attributeFilter: ["hidden"] }); });
+  }
+  function shPop() { // true when this popstate was ours (a marker step-back, or Back closing the top sheet)
+    if (SHS.skip) { SHS.skip--; try { if (SHS.url && shHere() !== SHS.url) history.replaceState(history.state, "", SHS.url); } catch (e) {} return true; }
+    if (!SHS.st.length) return false;
+    var id = SHS.st.pop(), s = $(id); if (s && !s.hidden) s.hidden = true;
+    shLock(SHS.st.length > 0); if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    return true;
+  }
+  window.PFsheets = { state: SHS, sync: shSync, pop: shPop }; // test hooks
   /* ===== v0.19.6 Trip recap (source: ../work/recap/recap_module.js, applied by patch_v0196_app.py), design A "Ticket" (Matt approved D6, 01/12/2026). A ready-to-post image drawn on this phone with <canvas>:
      story 1080x1920 or square 1080x1080, cream background, navy ticket, copper figures, small Pennyfar wordmark + pennyfar.co.uk.
      Shows: the place, the date (exact, or the month only), the party as a count ("for 2"), the money ("£81 spent for 2" only when the person
