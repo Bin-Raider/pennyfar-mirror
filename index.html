@@ -120,7 +120,7 @@ h1 .accent{color:var(--copper-ink)}
 .demo-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:var(--s2);border-radius:999px;background:var(--navy);color:#fff;font-family:var(--head);font-weight:700;font-size:16px;text-decoration:none;transition:background-color .15s}
 .demo-link:hover{background:#2A3A5C;color:#fff}
 .fine{font-size:13.5px;line-height:1.5;color:var(--muted);margin:12px 2px 0}
-.news-card{max-width:640px;margin:0 auto}.news-card h2{margin:4px 0 10px}.news-card p{margin:0 0 14px}
+.news-card{max-width:640px;margin:0 auto;padding:22px}  /* v0.67: 22 px inside */.news-card h2{margin:4px 0 10px}.news-card p{margin:0 0 14px}
 
 /* sections */
 section.block{padding:var(--s10) 0 0}
@@ -233,6 +233,13 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
 .lp-in:focus{outline:3px solid var(--navy);outline-offset:1px}
 .lp-find{flex:none;padding:0 18px}
 .lp-msg{margin:6px 0 0;min-height:0;font-size:14px;line-height:1.4;color:var(--muted)}.lp-msg:empty{display:none}
+/* v0.67 (Matt 17/12): on phones the four ticks sit in a tidy 2x2 grid (equal columns, one line each) and "or pick another day" is a
+   smaller, lighter line centred just under the button */
+@media (max-width:759px){ .reassure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:14px}
+  .reassure li{white-space:nowrap;min-width:0}
+  .ctas{flex-direction:column;align-items:stretch;gap:0}
+  .ctas .btn{justify-content:center}
+  .ctas .lp-alt{align-self:center;font-size:14px;font-weight:500;color:var(--muted);padding:6px 4px 2px} }
 @media (max-width:759px){ .hero{padding-top:14px} .hero .badge{margin-bottom:10px} .hero .tagline{margin-bottom:4px} .hero h1{margin-bottom:12px} }
 @media (min-width:600px){
   .steps{grid-template-columns:repeat(3,1fr)}
@@ -427,7 +434,7 @@ html.pf-xmas { background-color: var(--bg); }
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Pennyfar home"><span class="pfm-w"><img class="pfm" src="pf-mark.svg" alt="" width="40" height="34" decoding="async"><svg class="pfm-cap" viewBox="0 0 512 441" aria-hidden="true" focusable="false"><g class="x-cap" transform="translate(-68 -82) scale(12)"><path class="x-cap-snow" d="M8.6 15.2C10 9.4 15 6.6 21 6.6s11 2.8 12.4 8.6c-1.8-1.1-3 .8-4.7-.3-1.8-1.1-3 .9-4.8-.1-1.8-1-3 .9-4.8-.1-1.8-1-3 .9-4.8-.1-1.7-1-2.9.7-4.6.1z" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/><path d="M11.6 8.4c1.4-1.9 3.6-2.2 4.9-1.3-1.5.4-1.3 1.9-2.8 1.7-.9 1.1-1.9.4-2.1-.4z" fill="#3e8e6a"/><path d="M19.4 8.1c-1-2.1-3.1-2.8-4.6-2.1 1.4.6 1 2 2.6 2.1.7 1.2 1.8.7 2 0z" fill="#3e8e6a"/><circle cx="16.4" cy="8.6" r="1.35" fill="#c8743a"/><circle cx="18" cy="9.5" r="1.1" fill="#c8743a"/></g></svg></span><span class="lk"><span class="wm">Pennyfar</span><span class="lk-tag">Let’s do a thing.</span></span></a>
     <a class="btn btn-primary btn-sm hd-cta" href="https://pennyfar.co.uk/app/?today=1"><span class="hd-l">Show me days out</span><span class="hd-s" aria-hidden="true">Days out</span></a>
-    <details class="menu lp-menu"><summary><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="mtx">Menu</span></summary><nav aria-label="Main"><p class="mg">Plan</p><ul><li><a href="https://pennyfar.co.uk/app/?today=1">Show me days out</a></li><li><a href="https://pennyfar.co.uk/app/?mytrips=1">My trips</a></li><li><a href="https://pennyfar.co.uk/app/?home=1">Get me home</a></li></ul><p class="mg">Explore</p><ul><li><a href="days-out/index.html">Days out by area</a></li><li><a href="days-out/index.html#towns">Days out by town</a></li><li><a href="days-out/rainy-day/index.html">Rainy-day ideas</a></li><li><a href="pennys-worth/index.html">Reviews</a></li><li><a href="articles/index.html">Tips</a></li><li><a href="https://pennyfar.co.uk/route/">Stops on your route</a></li></ul><p class="mg">About</p><ul><li><a href="our-story/index.html">Our story</a></li><li><a href="about/index.html">About</a></li></ul></nav></details>
+    <details class="menu lp-menu"><summary><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="mtx">Menu</span></summary><nav aria-label="Main"><p class="mg">Plan</p><ul><li><a href="https://pennyfar.co.uk/app/?today=1">Show me days out</a></li><li><a href="https://pennyfar.co.uk/app/?mytrips=1">My trips</a></li><li><a href="https://pennyfar.co.uk/app/?home=1">Get me home</a></li></ul><p class="mg">Explore</p><ul><li><a href="days-out/index.html">Days out by area</a></li><li><a href="days-out/index.html#towns">Days out by town</a></li><li><a href="days-out/rainy-day/index.html">Rainy-day ideas</a></li><li><a href="pennys-worth/index.html">Reviews</a></li><li><a href="weekly/index.html">Pennyfar Weekly</a></li><li><a href="articles/index.html">Tips</a></li><li><a href="https://pennyfar.co.uk/route/">Stops on your route</a></li></ul><p class="mg">About</p><ul><li><a href="our-story/index.html">Our story</a></li><li><a href="about/index.html">About</a></li></ul></nav></details>
   </div>
 </header>
 
@@ -456,10 +463,10 @@ html.pf-xmas { background-color: var(--bg); }
         <a class="lp-alt" href="https://pennyfar.co.uk/app/?today=0">or pick another day</a>
       </div>
       <ul class="reassure">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Anywhere in the UK</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>UK-wide</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>No sign-up</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Entry tickets included</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Rain or shine ideas</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tickets included</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Rain or shine</li>
       </ul>
     </div>
 
@@ -551,7 +558,7 @@ html.pf-xmas { background-color: var(--bg); }
     <details><summary>Does it include entry tickets?</summary><p>Yes, for ticketed attractions: there's no point travelling all the way to Legoland without tickets. Each result shows "Travel + Entry = total for your group", using the cheapest mix of tickets for whoever's coming (group tickets too, when under-16s are with you). English Heritage and National Trust members get into Stonehenge free; we don't assume membership, so take that off if it's you. Towns, cities and the seaside are free to visit.</p></details>
     <details><summary>How does the weather work?</summary><p>We check the forecast for every destination for today and tomorrow (<a href="https://www.metoffice.gov.uk/" rel="noopener">Powered by Met Office data</a>; if a Met Office forecast is unavailable, weather data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a>). When rain is likely at most of the places you can reach, places with plenty to do indoors, such as cities with museums, come first, and you can tap Show outdoor.</p></details>
     <details><summary>Can it send me ideas?</summary><p>If you'd like. In the app, tap "Turn on daily ideas" for one weather-aware idea at about 8am and a Friday-evening nudge for the weekend. It only asks for notification permission after you tap, works on Android and on iPhone when installed to the Home Screen, and you can stop it any time.</p></details>
-    <details><summary>Where does it work?</summary><p>Anywhere in the UK. Use your location or type a postcode or town, and Pennyfar finds your nearest station and 736 days out across England, Scotland, Wales and Northern Ireland, from cities with free museums to seaside towns and big attractions. Northern Ireland trips stay in Northern Ireland unless you fly.</p></details>
+    <details><summary>Where does it work?</summary><p>Anywhere in the UK. Use your location or type a postcode or town, and Pennyfar finds your nearest station and 738 days out across England, Scotland, Wales and Northern Ireland, from cities with free museums to seaside towns and big attractions. Northern Ireland trips stay in Northern Ireland unless you fly.</p></details>
     <details><summary>Is there an app?</summary><p>Yes. <a href="app/index.html">Open Pennyfar</a> on your phone and tap <strong>Install app</strong> (Android and Chrome), or Share, then Add to Home Screen (iPhone). It opens full screen and keeps working with saved fares when you lose signal.</p></details>
     <details><summary>Does it cost anything?</summary><p>No. Pennyfar is free to use and needs no sign-up.</p></details>
     <details><summary>How is Pennyfar funded?</summary><p>Through affiliate links. When you click through to a partner to book a stay or something to do, we may earn a small commission at no extra cost to you. It never changes the order of results.</p></details>
@@ -565,7 +572,7 @@ html.pf-xmas { background-color: var(--bg); }
     <h2 id="newsH">Day out ideas by email</h2>
     <p>It's free and you can unsubscribe any time.</p>
     <p><a class="btn btn-primary" href="https://pennyfar.substack.com" target="_blank" rel="noopener">Sign up on Substack<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>
-    <p class="fine">You sign up on Substack's own page, under their privacy policy. This page loads nothing from Substack.</p>
+    <p class="fine">Opens Substack. Their privacy policy applies.</p>
   </div>
 </section>
 </div>
@@ -574,7 +581,7 @@ html.pf-xmas { background-color: var(--bg); }
 <footer class="ft">
   <div class="wrap">
     <div class="ft-top"><a class="brand" href="index.html" aria-label="Pennyfar home"><img class="pfm" src="pf-mark.svg" alt="" width="32" height="28" decoding="async" loading="lazy"><span class="lk"><span class="wm">Pennyfar</span><span class="lk-tag">Let’s do a thing.</span></span></a><ul class="soc" aria-label="Follow Pennyfar"><li><a href="https://www.facebook.com/pennyfarhq" target="_blank" rel="noopener" aria-label="Pennyfar on Facebook (opens in a new tab)" title="Pennyfar on Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H8v3h2.4V21z"/></svg><span class="sr-only">Pennyfar on Facebook</span></a></li><li><a href="https://www.instagram.com/pennyfarhq/" target="_blank" rel="noopener" aria-label="Pennyfar on Instagram (opens in a new tab)" title="Pennyfar on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3"/></svg><span class="sr-only">Pennyfar on Instagram</span></a></li><li><a href="https://www.tiktok.com/@pennyfar.app" target="_blank" rel="noopener" aria-label="Pennyfar on TikTok (opens in a new tab)" title="Pennyfar on TikTok"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.2 3h2.9c.2 2.1 1.6 3.6 3.7 3.8v2.9c-1.4 0-2.7-.4-3.7-1.1v6.1a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3a2.7 2.7 0 1 0 1.8 2.5z"/></svg><span class="sr-only">Pennyfar on TikTok</span></a></li><li><a href="https://www.pinterest.com/pennyfarhq/" target="_blank" rel="noopener" aria-label="Pennyfar on Pinterest (opens in a new tab)" title="Pennyfar on Pinterest"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.3 3C7.4 3 5 6.4 5 9.3c0 1.7.7 3.3 2.1 3.9.2.1.4 0 .5-.3l.2-.8c.1-.3 0-.4-.2-.6-.4-.5-.7-1.1-.7-2 0-2.6 1.9-4.9 5-4.9 2.7 0 4.2 1.7 4.2 3.9 0 2.9-1.3 5.4-3.2 5.4-1.1 0-1.9-.9-1.6-2 .3-1.3.9-2.7.9-3.6 0-.8-.4-1.5-1.4-1.5-1.1 0-2 1.1-2 2.7 0 1 .3 1.6.3 1.6l-1.4 5.8c-.4 1.7-.1 3.8 0 4 0 .1.2.2.3.1.1-.1 1.4-1.8 1.9-3.4l.7-2.8c.4.7 1.4 1.3 2.6 1.3 3.4 0 5.7-3.1 5.7-7.3C19 5.9 16.3 3 12.3 3z"/></svg><span class="sr-only">Pennyfar on Pinterest</span></a></li></ul></div>
-    <nav class="ft-links" aria-label="Site information"><a href="about/index.html">About</a><a href="contact/index.html">Contact</a><a href="privacy/index.html">Privacy</a><a href="terms/index.html">Terms</a></nav>
+    <nav class="ft-links" aria-label="Site information"><a href="weekly/index.html">Weekly</a><a href="about/index.html">About</a><a href="contact/index.html">Contact</a><a href="privacy/index.html">Privacy</a><a href="terms/index.html">Terms</a></nav>
     <p class="ft-small">An independent project by Worthwhile Labs. We don't sell personal data. Some links are affiliate links: we may earn a commission at no cost to you, and sponsored links are marked Ad. <a href="about/index.html#data">All data sources</a> · © 2026 Pennyfar</p>
   </div>
 </footer>
