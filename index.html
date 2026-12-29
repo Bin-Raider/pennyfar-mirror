@@ -289,7 +289,33 @@ body,body.has-sticky{padding-bottom:120px}  /* v0.19.5: always reserved on phone
 .top .dnav .dn-x{display:none}
 .top .dnav~.hd-cta{margin-left:8px}
 }
-@media (min-width:1280px){.top .dnav .dn-x{display:inline-flex}}</style><style>/* ===== v0.32 Christmas skin, shared by the app (/app/) and the landing page (/) since v0.37: site/xmas/skin.css, inlined by build.sh into both.
+@media (min-width:1280px){.top .dnav .dn-x{display:inline-flex}}
+/* v0.76.1 desktop home (Matt 28/12/2026, phone in Chrome "Desktop site", about 940-980 px): from 880 px the hero is two columns
+   (headline + start form left, the kitty example right, centred on each other), the big faint mark is hidden, the header shows its
+   quick links (two from 880, three from 1024, four from 1280), the headline is sized to its column, and the gaps are tighter.
+   From 760 px (tablets) the hero is already two columns and the header CTA sits right; nothing below 760 px changes. */
+@media (min-width:760px){
+.hero{padding:var(--s6) 0 var(--s8)}
+.hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,4vw,64px);align-items:center}
+.motif{display:none}
+.device{justify-self:end;max-width:440px}
+.hero h1{font-size:clamp(44px,5.6vw,76px)}
+.lp-start{max-width:480px}
+.reassure{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 22px;font-size:15px}
+.reassure li{white-space:nowrap}
+section.block{padding-top:var(--s8)}
+}
+@media (min-width:760px) and (max-width:879.98px){.top .hd-cta{margin-left:auto}}
+@media (min-width:880px){
+.top .dnav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.top .dnav a{white-space:nowrap;font-family:var(--head);font-weight:700;font-size:15px;color:var(--navy);text-decoration:none;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px}
+.top .dnav a:hover{background:var(--card);color:var(--copper-ink)}
+.top .dnav a:nth-child(n+3){display:none}
+.top .dnav~.hd-cta{margin-left:8px}
+}
+@media (min-width:1024px){.top .dnav a:nth-child(3){display:inline-flex}}
+@media (min-width:1180px){.reassure{display:flex;flex-wrap:wrap;gap:6px 18px}}
+@media (min-width:1280px){.top .dnav a.dn-x{display:inline-flex}}</style><style>/* ===== v0.32 Christmas skin, shared by the app (/app/) and the landing page (/) since v0.37: site/xmas/skin.css, inlined by build.sh into both.
    html.pf-xmas is set by site/xmas/skin.js while data/season.json says the season is on (03/12/2026 to 06/01/2027 23:59 London; off 07/01/2027 00:00 with no deploy).
    Palette only: Copper #C8743A, Navy #1E2A44, Green #3E8E6A, Sunbeam #F2C14E, Cream #F7F1E6. Text colours are unchanged, so every AA ratio holds:
    navy on the frosted header (#F1F4F8 at its lightest) 13.4:1; dark #EEF0F4 on #1B2438 13.9:1. The snow cap / holly / fairy lights are decoration only.
@@ -416,6 +442,54 @@ html.pf-xmas { background-color: var(--bg); }
   window.PFxmas = { on: on, apply: apply, auto: auto, start: snowStart, stop: snowStop, wanted: snowWanted, off: snowOff, season: SEASON };
 })();</script>
   <meta name="p:domain_verify" content="19d50a49b8bc07e8dff8d0359375d6d9"/>
+    <script id="pf-inapp">
+/* v0.76.1 (Matt 28/12/2026): inside the installed Android app (or added to the home screen) /app/ always uses the phone layout,
+   even when the phone's Chrome has "Desktop site" on and lays the page out about 980 px wide. In the app = display-mode standalone,
+   fullscreen or minimal-ui, iOS navigator.standalone, an android-app:// referrer, or the native wrapper's nv=2/3 (sessionStorage pf-nv);
+   remembered for the session as pf-inapp. Then every media rule that only tests width is judged as on a phone (430 px): the v0.72
+   desktop rules (960/1024/1280 px) switch off and the phone-only rules (max-width 959 px etc.) switch on. When the page is laid out
+   much wider than the screen (Desktop site), the page is zoomed so it reads at the phone's own width. Nothing changes in a browser tab. */
+(function () {
+  var D = document.documentElement, app = false, W = 430;
+  function mm(q) { try { return !!(window.matchMedia && window.matchMedia(q).matches); } catch (e) { return false; } }
+  try {
+    app = mm("(display-mode: standalone)") || mm("(display-mode: fullscreen)") || mm("(display-mode: minimal-ui)") || navigator.standalone === true ||
+      String(document.referrer || "").indexOf("android-app://") === 0 || (parseInt(sessionStorage.getItem("pf-nv") || "0", 10) || 0) >= 2 ||
+      sessionStorage.getItem("pf-inapp") === "1";
+  } catch (e) {}
+  window.PF_INAPP = app;
+  if (!app) return;
+  try { sessionStorage.setItem("pf-inapp", "1"); } catch (e) {}
+  D.classList.add("pf-inapp");
+  var ONLY = /^\s*(\(\s*(min|max)-width\s*:\s*\d+(\.\d+)?px\s*\)\s*(and\s*)?)+$/i;
+  function fits(q) { var ok = true; q.replace(/\(\s*(min|max)-width\s*:\s*(\d+(?:\.\d+)?)px\s*\)/gi, function (_, k, v) { v = +v; if (k.toLowerCase() === "min" ? W < v : W > v) ok = false; return _; }); return ok; }
+  // under the zoom a vh unit would be the zoomed screen height, so every vh in the style sheets reads var(--pf-vh) instead (1% of the visible height)
+  var VH = /(\d+(?:\.\d+)?)[dsl]?vh\b/g, ZOOM = 1;
+  function vh(st) { for (var k = st.length - 1; k >= 0; k--) { var n = st[k], v = st.getPropertyValue(n); if (VH.test(v)) { VH.lastIndex = 0; st.setProperty(n, v.replace(VH, "calc($1 * var(--pf-vh))"), st.getPropertyPriority(n)); } VH.lastIndex = 0; } }
+  function walk(rules) {
+    for (var i = 0; i < rules.length; i++) { var r = rules[i];
+      if (r.media && r.cssRules && typeof CSSMediaRule !== "undefined" && r instanceof CSSMediaRule) {
+        var t = r.media.mediaText, parts = t.split(","), all = true;
+        for (var j = 0; j < parts.length; j++) if (!ONLY.test(parts[j])) { all = false; break; }
+        if (all) { var m = false; for (j = 0; j < parts.length; j++) if (fits(parts[j])) m = true; r.media.mediaText = m ? "all" : "not all"; }
+        walk(r.cssRules);
+      } else if (r.style && ZOOM > 1) vh(r.style);
+      else if (r.cssRules && !(typeof CSSKeyframesRule !== "undefined" && r instanceof CSSKeyframesRule)) walk(r.cssRules);
+    }
+  }
+  function phone() { for (var i = 0; i < document.styleSheets.length; i++) { try { walk(document.styleSheets[i].cssRules); } catch (e) {} } }
+  function fit() {
+    var sw = (window.screen && screen.width) || 0, iw = window.innerWidth || 0, z = sw && iw ? iw / sw : 1;
+    ZOOM = z >= 1.3 && z <= 4 ? Math.round(z * 1000) / 1000 : 1;
+    W = ZOOM > 1 ? Math.max(320, Math.min(430, Math.round(sw))) : 430; // zoomed: judge width rules at the phone's own width (a 412 px phone gets its max-width:420 rules)
+    D.style.zoom = ZOOM > 1 ? String(ZOOM) : "";
+    D.style.setProperty("--pf-vh", ((window.innerHeight || 800) / ZOOM / 100) + "px");
+  }
+  fit(); phone();
+  window.addEventListener("resize", function () { var was = ZOOM; fit(); if (ZOOM > 1 && was === 1) phone(); });
+  document.addEventListener("DOMContentLoaded", phone);
+})();
+    </script>
     <meta name="google-adsense-account" content="ca-pub-3760748824096274">
   </head>
 <body>
@@ -555,6 +629,7 @@ html.pf-xmas { background-color: var(--bg); }
     <h2 id="ideasH">Days out for the time of year</h2>
   </div>
   <p><a href="days-out/christmas-holidays/index.html">Christmas holidays</a> · <a href="days-out/february-half-term-2027/index.html">February half-term 2027</a> · <a href="days-out/rainy-day/index.html">Rainy-day days out</a> · <a href="days-out/index.html#towns">Days out by town</a></p>
+  <p id="lpXplore"><a href="https://pennyfar.co.uk/walks/">Free walks near Newbury, Swindon, Basingstoke, Reading, Oxford and Winchester</a> · <a href="https://pennyfar.co.uk/free-this-weekend/">Free this weekend</a> · <a href="articles/index.html">Tips and guides</a> · <a href="weekly/index.html">Pennyfar Weekly</a></p>
 </section>
 
 <section class="block" id="faq" aria-labelledby="faqH">
