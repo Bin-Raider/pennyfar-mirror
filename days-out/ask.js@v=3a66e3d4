@@ -1,0 +1,211 @@
+/* v0.82 Ask Pennyfar bubble (site/chat-widget.js, served as /days-out/ask.js). Self-contained, no dependencies, CSS inline.
+   Talks to POST /api/chat. Replies are shown as text only (never HTML); links come from the server's list and are checked again here
+   (Pennyfar paths only). Light and dark follow the device. On the app it sits above the bottom dock and hides while a sheet is open.
+   Script attributes: data-app="1" on /app/, data-mock="1" for local previews only (canned answer, no network). */
+(function () {
+  if (window.__pfAsk) return; window.__pfAsk = true;
+  var me = document.currentScript || document.querySelector('script[src*="/ask.js"]');
+  var ds = (me && me.dataset) || {}, APP = ds.app === "1", MOCK = ds.mock === "1";
+  var SKEY = "pf-ask-v1", MAX = 300, path = location.pathname;
+  var h1 = document.querySelector("main h1"), place = "";
+  if (!APP && h1 && /^\/days-out\/[a-z0-9-]+\/$/.test(path)) place = h1.textContent.replace(/^A day out (?:in|at) /i, "").replace(/: a day out.*$/i, "").replace(/\s+/g, " ").trim().slice(0, 60);
+  var QUICK = place ? ["What else is there to do around " + place + "?", "Free things to do in " + place, "Rainy day ideas around " + place]
+    : /^\/walks\//.test(path) ? ["Walks with a pub nearby", "Free walks around Reading", "Rainy day ideas around Newbury"]
+    : ["Free things to do around Oxford", "Rainy day ideas around Reading", "Castles in Hampshire under £20"];
+  var css = [
+    ".pfa{--a:#a65a28;--a2:#c8743a;--on:#fff;--bg:#fafaf7;--card:#fff;--ink:#1e2a44;--mut:#5b6478;--line:#e3e0d8;--soft:#f8ede4;font:15px/1.45 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink)}",
+    "@media (prefers-color-scheme:dark){.pfa{--a:#e8a06b;--a2:#e8a06b;--on:#0f1522;--bg:#0f1522;--card:#182134;--ink:#eef0f4;--mut:#aab2c3;--line:#2c3850;--soft:#22304a}}",
+    ".pfa *{box-sizing:border-box}",
+    ".pfa-fab{position:fixed;right:16px;bottom:calc(16px + var(--pfa-lift,0px) + env(safe-area-inset-bottom,0px));z-index:50;height:48px;min-width:48px;padding:0 16px 0 12px;border-radius:999px;border:0;background:var(--a);color:var(--on);cursor:pointer;display:flex;align-items:center;gap:8px;font:600 15px/1 inherit;font-family:inherit;box-shadow:0 6px 20px rgb(15 21 34/.28);transition:bottom .2s ease}",
+    ".pfa-fab svg{width:22px;height:22px;flex:none}",
+    ".pfa-fab:focus-visible,.pfa button:focus-visible,.pfa a:focus-visible{outline:3px solid var(--a2);outline-offset:2px}",
+    ".pfa-hide{display:none!important}",
+    "@media (max-width:599px){.pfa-fab{padding:0;width:48px;justify-content:center;right:12px}.pfa-fab .pfa-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}",
+    ".pfa-panel{position:fixed;right:16px;bottom:calc(76px + var(--pfa-lift,0px));z-index:56;width:min(390px,calc(100vw - 32px));height:min(580px,calc(100vh - 110px - var(--pfa-lift,0px)));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgb(15 21 34/.35)}",
+    ".pfa-panel[hidden]{display:none}",
+    ".pfa-head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}",
+    ".pfa-title{flex:1;min-width:0}.pfa-title>b{display:block;font-size:16px}.pfa-title>span{display:block;font-size:12.5px;color:var(--mut)}",
+    ".pfa-x{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:22px;line-height:1}",
+    ".pfa-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}",
+    ".pfa-m{max-width:90%;padding:9px 12px;border-radius:14px;overflow-wrap:anywhere}",
+    ".pfa-bot{align-self:flex-start;background:var(--soft);border-bottom-left-radius:5px}",
+    ".pfa-me{align-self:flex-end;background:var(--a);color:var(--on);border-bottom-right-radius:5px}",
+    ".pfa-h{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:8px 0 4px}",
+    ".pfa-links{display:grid;gap:6px;margin-top:8px}",
+    ".pfa-link{position:relative;display:flex;gap:10px;align-items:flex-start;padding:8px 10px 8px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}",
+    ".pfa-link:hover,.pfa-link:focus-within{border-color:var(--a2)}",
+    ".pfa-tx{flex:1;min-width:0}",
+    ".pfa-tx>a{display:block;font-weight:700;font-size:14.5px;line-height:1.3;color:var(--a);text-decoration:none}",
+    ".pfa-tx>a::after{content:'';position:absolute;inset:0;border-radius:10px}",
+    ".pfa-tx>span{display:block;font-size:12.5px;color:var(--mut)}",
+    ".pfa-th,.pfa-ph{flex:none;width:72px;height:54px;border-radius:8px;object-fit:cover;background:var(--soft)}",
+    ".pfa-ph{display:grid;place-items:center;color:var(--mut)}.pfa-ph svg{width:24px;height:24px;opacity:.8}",
+    ".pfa-cr{display:block;margin-top:3px;font-size:11px;line-height:1.35;color:var(--mut);overflow-wrap:anywhere}",
+    ".pfa-cr a{position:relative;z-index:1;color:inherit;text-decoration:underline;display:inline-block;padding:1px 0}",
+    "@media (max-width:360px){.pfa-th,.pfa-ph{width:60px;height:45px}}",
+    ".pfa-plan{display:inline-flex;align-items:center;margin-top:8px;padding:9px 14px;border-radius:999px;background:var(--a);color:var(--on);font-weight:600;text-decoration:none;min-height:44px}",
+    ".pfa-left{font-size:12.5px;color:var(--mut);margin-top:6px}",
+    ".pfa-typing{align-self:flex-start;color:var(--mut);font-size:13px;padding:2px 6px}",
+    ".pfa-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}",
+    ".pfa-q{border:1px solid var(--a2);background:transparent;color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer;min-height:40px;text-align:left}",
+    ".pfa-q:hover{background:var(--soft)}",
+    ".pfa-form{display:flex;gap:8px;padding:10px 12px 8px;border-top:1px solid var(--line);background:var(--bg)}",
+    ".pfa-in{flex:1;resize:none;min-height:44px;max-height:110px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}",
+    ".pfa-in:focus{outline:none;border-color:var(--a2)}",
+    ".pfa-send{flex:none;width:46px;height:46px;border-radius:12px;border:0;background:var(--a);color:var(--on);cursor:pointer;display:grid;place-items:center}",
+    ".pfa-send:disabled{opacity:.5;cursor:default}",
+    ".pfa-fine{padding:0 14px calc(8px + env(safe-area-inset-bottom,0px));font-size:11.5px;color:var(--mut);background:var(--bg)}",
+    ".pfa-fine a{color:var(--mut)}",
+    ".pfa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+    "@media (max-width:599px){.pfa-panel{right:0;left:0;bottom:0;width:100%;height:min(85vh,660px);border-radius:18px 18px 0 0;border-bottom:0}}",
+    "@media (prefers-reduced-motion:reduce){.pfa-fab{transition:none}}"
+  ].join("\n");
+
+  function el(tag, attrs, subs) {
+    var n = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    (subs || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  // build8 card photos: the server's credited thumbnail (a Pennyfar /days-out/ph/ file, licence and source links on Creative Commons,
+  // Wikimedia Commons or Geograph only); otherwise, or if it fails to load, a neutral placeholder icon. Never a broken image.
+  var ICON = { e: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.7 0-3 2.2-3 5s1.3 4 3 4v9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+    v: '<rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    w: '<path d="M5 20c2-4 3-7 7-9s5-5 7-8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="2.5 2.5"/><circle cx="5" cy="20" r="1.6" fill="currentColor"/>',
+    f: '<path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7ZM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>',
+    r: '<path d="M6 3h9l3 3v15H6z M9 10h6M9 14h6M9 18h4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>',
+    x: '<path d="M3 20l6-9 4 5 3-4 5 8z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="16.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.6" fill="none"/>' };
+  function ph(k) { var d = el("div", { class: "pfa-ph", "aria-hidden": "true" }); d.innerHTML = '<svg viewBox="0 0 24 24">' + (ICON[k] || ICON.x) + "</svg>"; return d; }
+  function okPh(p) { return p && typeof p === "object" && /^\/days-out\/ph\/[a-z0-9-]+\.webp$/.test(p.src) && p.by && p.lic
+    && /^https:\/\/(creativecommons\.org|commons\.wikimedia\.org)\/[^\s"<>]*$/.test(p.licu) && /^https:\/\/(commons\.wikimedia\.org|www\.geograph\.org\.uk)\/[^\s"<>]*$/.test(p.srcu); }
+  function card(l) {
+    var c = el("div", { class: "pfa-link" }), tx = el("div", { class: "pfa-tx" }, [el("a", { href: l.u, text: l.t }), l.s ? el("span", { text: l.s }) : null]), cr = null;
+    if (okPh(l.ph)) {
+      var p = l.ph, sn = p.srcn === "Geograph" ? "Geograph" : "Wikimedia Commons";
+      cr = el("span", { class: "pfa-cr" }, [document.createTextNode("Photo: " + String(p.by).slice(0, 120) + " \u00b7 "),
+        el("a", { href: p.licu, rel: "noopener license", target: "_blank", text: String(p.lic).slice(0, 40) }), document.createTextNode(" \u00b7 "),
+        el("a", { href: p.srcu, rel: "noopener", target: "_blank", "aria-label": "Photo source on " + sn, text: sn })]);
+      var im = el("img", { class: "pfa-th", src: l.ph.src, alt: String(l.ph.alt || "").slice(0, 160), width: "72", height: "54", loading: "lazy", decoding: "async" });
+      im.onerror = function () { im.replaceWith(ph(l.k)); if (cr) cr.remove(); }; // a photo that fails takes its credit with it
+      c.appendChild(im); tx.appendChild(cr);
+    } else c.appendChild(ph(l.k));
+    c.appendChild(tx); return c;
+  }
+  function okHref(u) { return typeof u === "string" && /^\/(days-out|walks|articles)\/[a-z0-9-]+\/(#[a-z0-9-]+)?$|^\/app\/(\?today=1&dest=[^&#<>"']+)?$/.test(u); }
+
+  document.head.appendChild(el("style", { text: css }));
+  var root = el("div", { class: "pfa", id: "pf-ask" });
+  var fab = el("button", { class: "pfa-fab", type: "button", "aria-expanded": "false", "aria-controls": "pfa-panel", "aria-label": "Ask Pennyfar" });
+  fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5v-8Z" fill="currentColor"/><path d="M9.2 8.4a2.8 2.8 0 0 1 5.5.6c0 1.6-2.2 1.9-2.2 3.2" stroke="var(--a)" stroke-width="1.7" stroke-linecap="round"/><circle cx="12.5" cy="13.6" r="1" fill="var(--a)"/></svg><span class="pfa-lbl">Ask Pennyfar</span>';
+  var panel = el("section", { class: "pfa-panel", id: "pfa-panel", role: "dialog", "aria-modal": "false", "aria-labelledby": "pfa-t", hidden: "" });
+  var close = el("button", { class: "pfa-x", type: "button", "aria-label": "Close Ask Pennyfar", text: "\u00d7" });
+  panel.appendChild(el("div", { class: "pfa-head" }, [el("div", { class: "pfa-title" }, [el("b", { id: "pfa-t", text: "Ask Pennyfar" }), el("span", { text: "Answers from Pennyfar\u2019s own checked places" })]), close]));
+  var log = el("div", { class: "pfa-log", role: "log", "aria-live": "polite", "aria-relevant": "additions" });
+  var quick = el("div", { class: "pfa-quick" });
+  var inp = el("textarea", { class: "pfa-in", rows: "1", maxlength: String(MAX), placeholder: "Ask about days out\u2026", "aria-label": "Your question" });
+  var hp = el("input", { type: "text", name: "website", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", style: "position:absolute;left:-9999px;width:1px;height:1px" });
+  var send = el("button", { class: "pfa-send", type: "submit", "aria-label": "Send" });
+  send.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l15-7-5 15-2.5-6.5L4 12z" fill="currentColor"/></svg>';
+  var form = el("form", { class: "pfa-form" }, [inp, hp, send]);
+  var fine = el("div", { class: "pfa-fine" });
+  fine.appendChild(document.createTextNode("Automated answers from Pennyfar\u2019s data. Check the place\u2019s page before you go. Questions are kept for 30 days, without your IP address. "));
+  fine.appendChild(el("a", { href: "/privacy/#chat", text: "Privacy" }));
+  panel.appendChild(log); panel.appendChild(quick); panel.appendChild(form); panel.appendChild(fine);
+  root.appendChild(fab); root.appendChild(panel);
+  (document.body || document.documentElement).appendChild(root);
+
+  var st = { sid: null, msgs: [] };
+  try { st = JSON.parse(sessionStorage.getItem(SKEY)) || st; } catch (e) {}
+  if (!st.sid) { try { var b = new Uint8Array(12); crypto.getRandomValues(b); st.sid = Array.prototype.map.call(b, function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join(""); } catch (e) { st.sid = null; } }
+  function persist() { try { sessionStorage.setItem(SKEY, JSON.stringify({ sid: st.sid, msgs: st.msgs.slice(-30) })); } catch (e) {} }
+
+  function draw(m) {
+    if (m.r === "user") return log.appendChild(el("div", { class: "pfa-m pfa-me", text: m.t }));
+    var b = el("div", { class: "pfa-m pfa-bot" });
+    b.appendChild(el("span", { class: "pfa-sr", text: "Pennyfar: " }));
+    b.appendChild(el("div", { text: m.t }));
+    var ls = (m.l || []).filter(function (l) { return l && okHref(l.u) && l.t; });
+    if (ls.length) {
+      if (m.s) b.appendChild(el("div", { class: "pfa-h", text: "Search places" }));
+      var box = el("div", { class: "pfa-links" });
+      ls.forEach(function (l) { box.appendChild(card(l)); });
+      b.appendChild(box);
+    }
+    if (m.p && okHref(m.p.u)) b.appendChild(el("a", { class: "pfa-plan", href: m.p.u, text: m.p.t || "Plan the day from your start" }));
+    if (typeof m.left === "number" && m.left <= 3) b.appendChild(el("div", { class: "pfa-left", text: m.left === 0 ? "That was your last question for today." : m.left + " question" + (m.left === 1 ? "" : "s") + " left today." }));
+    return log.appendChild(b);
+  }
+  // a new answer opens at its question, not at its last line (a long answer would otherwise hide its start under the header)
+  function add(m) {
+    var e = draw(m), q = e && e.previousElementSibling;
+    if (m.r === "bot" && q && q.classList.contains("pfa-me")) log.scrollTop += q.getBoundingClientRect().top - log.getBoundingClientRect().top - 10;
+    else log.scrollTop = log.scrollHeight;
+    st.msgs.push(m); persist();
+  }
+  function drawQuick() {
+    quick.innerHTML = "";
+    if (st.msgs.some(function (m) { return m.r === "user"; })) return;
+    QUICK.forEach(function (q) { var b = el("button", { class: "pfa-q", type: "button", text: q }); b.onclick = function () { ask(q); }; quick.appendChild(b); });
+  }
+  function boot() {
+    log.innerHTML = "";
+    if (!st.msgs.length) add({ r: "bot", t: "Hello! Ask me about days out: places, free things, walks, places to eat and what\u2019s on. I answer from Pennyfar\u2019s own checked data, and the planner works out travel from your start." });
+    else st.msgs.forEach(draw);
+    drawQuick(); log.scrollTop = log.scrollHeight;
+  }
+  var busy = false;
+  function mock(q) {
+    return { reply: "Highclere Castle is the real Downton Abbey, with an Egyptian exhibition and gardens, entry from \u00a325, checked 28/12/2026. It\u2019s closed today, so check its page for dates.",
+      links: [{ t: "Highclere Castle", u: "/days-out/highclere-castle/", s: "Attraction \u00b7 Highclere \u00b7 from \u00a325, checked 28/12/2026 \u00b7 closed today" }],
+      plan: { t: "Plan the day from your start", u: "/app/?today=1&dest=Highclere%20Castle" }, left: 7 };
+  }
+  function ask(text) {
+    text = String(text || "").replace(/\s+/g, " ").trim().slice(0, MAX);
+    if (!text || busy) return;
+    busy = true; send.disabled = true; quick.innerHTML = "";
+    add({ r: "user", t: text }); inp.value = ""; size();
+    var typing = el("div", { class: "pfa-typing", text: "Looking through Pennyfar\u2019s places\u2026" }); log.appendChild(typing); log.scrollTop = log.scrollHeight;
+    var done = function (j) {
+      typing.remove(); busy = false; send.disabled = false;
+      if (j && j.sid) st.sid = j.sid;
+      add({ r: "bot", t: (j && (j.reply || j.msg)) || "Sorry, I can\u2019t look that up right now. The planner still works out a day from your start.", l: (j && j.links) || [], s: !!(j && j.search), p: (j && j.plan) || { t: "Plan the day from your start", u: "/app/" }, left: j && j.left });
+      inp.focus();
+    };
+    if (MOCK) { setTimeout(function () { done(mock(text)); }, 300); return; }
+    fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: text, sid: st.sid, page: path, website: hp.value }) })
+      .then(function (r) { return r.json().catch(function () { return null; }); }).then(done).catch(function () { done(null); });
+  }
+  function size() { inp.style.height = "auto"; inp.style.height = Math.min(110, inp.scrollHeight) + "px"; }
+  inp.addEventListener("input", size);
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(inp.value); } });
+  form.addEventListener("submit", function (e) { e.preventDefault(); ask(inp.value); });
+
+  var booted = false;
+  function open(v) {
+    panel.hidden = !v; fab.setAttribute("aria-expanded", String(v));
+    if (v) { if (!booted) { boot(); booted = true; } setTimeout(function () { inp.focus(); }, 30); } else fab.focus();
+    fab.classList.toggle("pfa-hide", v && innerWidth < 600); // the phone sheet covers the bubble
+  }
+  fab.addEventListener("click", function () { open(panel.hidden); });
+  close.addEventListener("click", function () { open(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) open(false); });
+
+  // stay clear of the app's bottom dock, toasts and sheets
+  var AVOID = ".x-dock,.x-optin,.x-toast,.x-offline";
+  function lift() {
+    var h = 0, de = document.documentElement;
+    try {
+      document.querySelectorAll(AVOID).forEach(function (n) {
+        var cs = getComputedStyle(n); if (cs.display === "none" || cs.visibility === "hidden" || (cs.position !== "fixed" && cs.position !== "sticky")) return;
+        var r = n.getBoundingClientRect(); if (r.height < 1 || r.top >= innerHeight || r.bottom < innerHeight - 4 && cs.position === "sticky") return;
+        h = Math.max(h, innerHeight - r.top);
+      });
+    } catch (e) {}
+    root.style.setProperty("--pfa-lift", Math.round(h) + "px");
+    var busyUi = de.classList.contains("x-lock") || [].some.call(document.querySelectorAll(".x-tour,.x-pt-sheet,.x-sheet,dialog[open]"), function (n) { return !n.hidden && n.getClientRects().length > 0 && getComputedStyle(n).display !== "none"; });
+    if (panel.hidden) fab.classList.toggle("pfa-hide", busyUi);
+  }
+  var raf = 0; function qf() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; lift(); }); }
+  addEventListener("scroll", qf, { passive: true }); addEventListener("resize", qf);
+  setInterval(lift, 700); lift();
+})();

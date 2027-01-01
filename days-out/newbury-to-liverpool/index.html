@@ -318,5 +318,6 @@ h+='<div class="wxd'+(good?" good":"")+'"><b>'+ic+" "+day+"</b><span>"+Math.roun
 s.querySelector(".wxbox").innerHTML=h;var sh=d.slice(0,2),om=sh.some(function(f){return f.src==="om"}),mo=sh.some(function(f){return f.src!=="om"}),c=s.querySelector(".wxsrc");
 if(c&&om)c.innerHTML=(mo?c.innerHTML+" \u00B7 some days: ":"")+'<a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a> (CC BY 4.0)';s.hidden=false;}).catch(function(){});})();</script>
 <script>(function(){try{if(localStorage.getItem("pf-nocount")!=="1")return;}catch(e){return;}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href^="/go/"]'):null;if(!a)return;try{var u=new URL(a.href).searchParams.get("u");if(u&&/^https:\/\//.test(u))a.href=u;}catch(x){}},true);})();</script>
+<script src="../ask.js@v=3a66e3d4" defer></script>
 <script>/* v0.68 Cloudflare Web Analytics, standard beacon (no cookies); pennyfar.co.uk only, not automated browsers */(function(){if(location.hostname!=="pennyfar.co.uk"||navigator.webdriver)return;var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token":"defca7094a9b4f74a7d86300f980d8c7"}');document.body.appendChild(s);})();</script>
 </body></html>
