@@ -1,5 +1,5 @@
-# Standby static copy of https://pennyfar.co.uk on GitHub Pages (https://bin-raider.github.io/pennyfar-mirror/), refreshed nightly.
-# Lives in the PUBLIC repo Bin-Raider/pennyfar-mirror (public repos run standard runners free). Replaces the mirror half of the old
+# Standby static copy of https://pennyfar.co.uk on GitHub Pages (https://pennyfar.github.io/pennyfar-mirror/), refreshed nightly.
+# Lives in the PUBLIC repo pennyfar/pennyfar-mirror (public repos run standard runners free). Replaces the mirror half of the old
 # Hark nightly backup. Source copy: work/autonomy/github/mirror/mirror.yml in the Hark sandbox.
 # Floors 60 URLs / 60 pages (were 100 until 05/12/2026: v0.40 noindexed thin pages and the sitemap fell to 94 URLs).
 name: mirror
@@ -46,4 +46,4 @@ jobs:
       - name: Check the standby copy answers
         run: |
           sleep 60
-          for p in / /days-out/bath/; do echo "$p $(curl -s -o /dev/null -w '%{http_code}' https://bin-raider.github.io/pennyfar-mirror$p)"; done
+          for p in / /days-out/bath/; do echo "$p $(curl -s -o /dev/null -w '%{http_code}' https://pennyfar.github.io/pennyfar-mirror$p)"; done
